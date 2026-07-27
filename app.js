@@ -139,24 +139,33 @@ let cloudOrders = null;
 db.ref("products").on("value", (snapshot) => {
     const data = snapshot.val();
     if (data) {
-        cloudProducts = data;
-        localStorage.setItem("products", JSON.stringify(data));
-    } else {
-        // لو قاعدة البيانات لسه فاضية لأول مرة، بنرفع المنتجات الافتراضية ليها
-        cloudProducts = DEFAULT_PRODUCTS;
-        db.ref("products").set(DEFAULT_PRODUCTS);
+        cloudProducts = Array.isArray(data) ? data : Object.values(data);
+        localStorage.setItem("products", JSON.stringify(cloudProducts));
     }
 
-    // تحديث شاشة العميل فوراً لما الأدمن يغير سعر أو يضيف منتج
+    // تحديث شاشة العميل فوراً لو موجودة
     if (typeof renderProducts === "function" && document.getElementById("products-grid")) {
         const activeFilterBtn = document.querySelector(".filter-btn.active");
         const currentFilter = activeFilterBtn ? activeFilterBtn.getAttribute("data-filter") : "all";
         renderProducts(currentFilter);
     }
-    // تحديث شاشة الأدمن فوراً
+
+    // تحديث شاشة الأدمن فوراً لو موجودة
     if (typeof renderAdminProducts === "function" && document.getElementById("admin-products-list")) {
         renderAdminProducts();
     }
+});
+
+// تحديث شاشة العميل فوراً لما الأدمن يغير سعر أو يضيف منتج
+if (typeof renderProducts === "function" && document.getElementById("products-grid")) {
+    const activeFilterBtn = document.querySelector(".filter-btn.active");
+    const currentFilter = activeFilterBtn ? activeFilterBtn.getAttribute("data-filter") : "all";
+    renderProducts(currentFilter);
+}
+// تحديث شاشة الأدمن فوراً
+if (typeof renderAdminProducts === "function" && document.getElementById("admin-products-list")) {
+    renderAdminProducts();
+}
 });
 
 // الاستماع اللحظي للطلبات الواردة من العملاء
