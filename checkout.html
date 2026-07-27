@@ -491,17 +491,6 @@
             orderText += `${getTranslation("order_wa_total")}${totalPrice} ${getTranslation("cart_currency")}\n\n`;
             orderText += getTranslation("order_wa_thanks");
             
-            // 3. Decrement stock
-            const productsList = getProducts();
-            checkoutCart.forEach(cartItem => {
-                const prod = productsList.find(p => p.id === cartItem.id);
-                if (prod) {
-                    const currentStock = prod.stock !== undefined ? prod.stock : 10;
-                    prod.stock = Math.max(0, currentStock - cartItem.quantity);
-                }
-            });
-            saveProducts(productsList);
-            
             // 4. Empty Cart
             saveCart([]);
             

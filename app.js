@@ -618,12 +618,6 @@ function renderProducts(filter = "all") {
         const categoryKey = `category_${product.category}`;
         const translatedCat = getTranslation(categoryKey);
 
-        const stockCount = product.stock !== undefined ? product.stock : 10;
-        const isOutOfStock = stockCount <= 0;
-        const stockHtml = isOutOfStock
-            ? `<span style="color: #ef4444; font-size: 13px; font-weight: bold; display: block; margin-bottom: 8px;">${getTranslation("out_of_stock")}</span>`
-            : `<span style="color: var(--text-muted); font-size: 13px; display: block; margin-bottom: 8px;">${getTranslation("stock_label")} ${stockCount}</span>`;
-
         const hoverImg = product.hoverImage || product.image;
         card.innerHTML = `
             <a href="product.html?id=${product.id}" style="text-decoration: none; color: inherit; display: block;">
@@ -638,12 +632,11 @@ function renderProducts(filter = "all") {
                 <h4 class="product-title">
                     <a href="product.html?id=${product.id}" style="text-decoration: none; color: inherit;">${displayTitle}</a>
                 </h4>
-                ${stockHtml}
                 <div class="product-price">
                     ${product.price} <span>${getTranslation("cart_currency")}</span>
                 </div>
-                <button class="add-to-cart-btn" onclick="addToCart(${product.id})" ${isOutOfStock ? 'disabled style="opacity: 0.6; cursor: not-allowed;"' : ''}>
-                    <span>${isOutOfStock ? getTranslation("out_of_stock") : getTranslation("add_to_cart")}</span>
+                <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                    <span>${getTranslation("add_to_cart")}</span>
                     <i class="cart-plus-icon fa-solid fa-cart-plus"></i>
                 </button>
             </div>
@@ -798,20 +791,11 @@ window.addToCart = function (productId) {
     const product = currentProducts.find(p => p.id === productId);
     if (!product) return;
 
-    const stockCount = product.stock !== undefined ? product.stock : 10;
     const cartItem = cart.find(item => item.id === productId);
 
     if (cartItem) {
-        if (cartItem.quantity >= stockCount) {
-            alert(getTranslation("not_enough_stock"));
-            return;
-        }
         cartItem.quantity += 1;
     } else {
-        if (stockCount <= 0) {
-            alert(getTranslation("not_enough_stock"));
-            return;
-        }
         cart.push({
             ...product,
             quantity: 1
@@ -826,17 +810,6 @@ window.addToCart = function (productId) {
 window.changeQuantity = function (productId, delta) {
     const cartItem = cart.find(item => item.id === productId);
     if (!cartItem) return;
-
-    if (delta > 0) {
-        const currentProducts = getProducts();
-        const product = currentProducts.find(p => p.id === productId);
-        const stockCount = product && product.stock !== undefined ? product.stock : 10;
-
-        if (cartItem.quantity >= stockCount) {
-            alert(getTranslation("not_enough_stock"));
-            return;
-        }
-    }
 
     cartItem.quantity += delta;
 

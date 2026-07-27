@@ -115,7 +115,7 @@
                 <h1 class="detail-title" id="detail-title"></h1>
                 <div class="detail-category" id="detail-category"></div>
                 <div class="detail-price" id="detail-price"></div>
-                <div class="detail-stock" id="detail-stock"></div>
+
                 
                 <button class="detail-btn" id="detail-add-btn">
                     <span data-i18n="add_to_cart">إضافة للسلة</span>
@@ -279,24 +279,8 @@
             const priceEl = document.getElementById("detail-price");
             priceEl.innerHTML = `${product.price} <span>${getTranslation("cart_currency")}</span>`;
 
-            // Stock
-            const stockEl = document.getElementById("detail-stock");
-            const stockCount = product.stock !== undefined ? product.stock : 10;
-            const isOutOfStock = stockCount <= 0;
-            
-            if (isOutOfStock) {
-                stockEl.innerHTML = `<span style="color: #ef4444; font-weight: bold;">${getTranslation("out_of_stock")}</span>`;
-            } else {
-                stockEl.innerHTML = `<span style="color: var(--text-muted);">${getTranslation("stock_label")} ${stockCount}</span>`;
-            }
-
             // Add Button behavior
             const addBtn = document.getElementById("detail-add-btn");
-            if (isOutOfStock) {
-                addBtn.disabled = true;
-                addBtn.querySelector("span").textContent = getTranslation("out_of_stock");
-            }
-
             addBtn.addEventListener("click", () => {
                 addToCart(product.id);
             });
