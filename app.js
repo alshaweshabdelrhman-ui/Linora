@@ -156,18 +156,6 @@ db.ref("products").on("value", (snapshot) => {
     }
 });
 
-// تحديث شاشة العميل فوراً لما الأدمن يغير سعر أو يضيف منتج
-if (typeof renderProducts === "function" && document.getElementById("products-grid")) {
-    const activeFilterBtn = document.querySelector(".filter-btn.active");
-    const currentFilter = activeFilterBtn ? activeFilterBtn.getAttribute("data-filter") : "all";
-    renderProducts(currentFilter);
-}
-// تحديث شاشة الأدمن فوراً
-if (typeof renderAdminProducts === "function" && document.getElementById("admin-products-list")) {
-    renderAdminProducts();
-}
-});
-
 // الاستماع اللحظي للطلبات الواردة من العملاء
 db.ref("orders").on("value", (snapshot) => {
     cloudOrders = snapshot.val() || [];
