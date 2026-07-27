@@ -145,9 +145,7 @@ db.ref("products").on("value", (snapshot) => {
 
     // تحديث شاشة العميل فوراً لو موجودة
     if (typeof renderProducts === "function" && document.getElementById("products-grid")) {
-        const activeFilterBtn = document.querySelector(".filter-btn.active");
-        const currentFilter = activeFilterBtn ? activeFilterBtn.getAttribute("data-filter") : "all";
-        renderProducts(currentFilter);
+        renderProducts("all");
     }
 
     // تحديث شاشة الأدمن فوراً لو موجودة
