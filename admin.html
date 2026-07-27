@@ -1,79 +1,115 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة التحكم والإدارة - Linora | لينورا</title>
-    <meta name="description" content="لوحة إدارة متجر لينورا - تتبع الطلبات وإدارة المنتجات بسهولة">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم والإدارة - Linora | لينورا</title>
+  <meta name="description" content="لوحة إدارة متجر لينورا - تتبع الطلبات وإدارة المنتجات بسهولة">
 
-    <!-- CDN Dependencies from design schema -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <!-- CDN Dependencies from design schema -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              headline: ['Cairo', 'sans-serif'],
-              body: ['Cairo', 'sans-serif'],
-            },
-            colors: {
-              primary: 'var(--admin-primary)',
-              'primary-dim': 'var(--admin-primary-dim)',
-              'primary-container': 'var(--admin-primary-container)',
-              'on-primary': 'var(--admin-on-primary)',
-              surface: 'var(--card-bg)',
-              'surface-container': 'var(--bg-color)',
-              'surface-container-high': 'var(--cart-header-bg)',
-              'surface-container-low': 'var(--bg-color)',
-              'on-surface': 'var(--text-main)',
-              'on-surface-variant': 'var(--text-muted)',
-              'inverse-surface': 'var(--admin-inverse-surface)',
-              'border-theme': 'var(--border-color)',
-              error: '#b41340',
-            },
-          }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            headline: ['Cairo', 'sans-serif'],
+            body: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            primary: 'var(--admin-primary)',
+            'primary-dim': 'var(--admin-primary-dim)',
+            'primary-container': 'var(--admin-primary-container)',
+            'on-primary': 'var(--admin-on-primary)',
+            surface: 'var(--card-bg)',
+            'surface-container': 'var(--bg-color)',
+            'surface-container-high': 'var(--cart-header-bg)',
+            'surface-container-low': 'var(--bg-color)',
+            'on-surface': 'var(--text-main)',
+            'on-surface-variant': 'var(--text-muted)',
+            'inverse-surface': 'var(--admin-inverse-surface)',
+            'border-theme': 'var(--border-color)',
+            error: '#b41340',
+          },
         }
       }
-    </script>
+    }
+  </script>
 
-    <style>
-      :root {
-        --admin-primary: #334155; /* Dark background slate */
-        --admin-primary-dim: #1e293b; /* Darker slate */
-        --admin-primary-container: #475569;
-        --admin-on-primary: #ffffff; /* Light text */
-        --admin-inverse-surface: #1e293b;
-      }
+  <style>
+    :root {
+      --admin-primary: #334155;
+      /* Dark background slate */
+      --admin-primary-dim: #1e293b;
+      /* Darker slate */
+      --admin-primary-container: #475569;
+      --admin-on-primary: #ffffff;
+      /* Light text */
+      --admin-inverse-surface: #1e293b;
+    }
 
-      * { box-sizing: border-box; }
-      body {
-        font-family: 'Cairo', sans-serif;
-        background-color: var(--bg-color) !important;
-        color: var(--text-main) !important;
-        transition: background-color 0.3s ease, color 0.3s ease;
-      }
-      [x-cloak] { display: none !important; }
-      .admin-sidebar, .admin-sidebar * { color: #ffffff !important; }
-      ::-webkit-scrollbar { width: 6px; height: 6px; }
-      ::-webkit-scrollbar-track { background: var(--bg-color); }
-      ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 999px; }
-      .admin-table th, .admin-table td { text-align: right; }
-      .sidebar-transition { transition: width 0.3s cubic-bezier(0.4,0,0.2,1); }
-      
-      /* Make sure input borders and shadows look perfect in dark mode */
-      input, select, textarea {
-        background-color: var(--card-bg) !important;
-        color: var(--text-main) !important;
-        border-color: var(--border-color) !important;
-      }
-    </style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-color) !important;
+      color: var(--text-main) !important;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    [x-cloak] {
+      display: none !important;
+    }
+
+    .admin-sidebar,
+    .admin-sidebar * {
+      color: #ffffff !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-color);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 999px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      text-align: right;
+    }
+
+    .sidebar-transition {
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Make sure input borders and shadows look perfect in dark mode */
+    input,
+    select,
+    textarea {
+      background-color: var(--card-bg) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-color) !important;
+    }
+  </style>
 </head>
+
 <body class="bg-surface-container font-body overflow-hidden h-screen" x-data="adminApp()" x-init="init()">
 
   <div class="admin-container flex h-screen overflow-hidden" style="display: none;">
@@ -86,12 +122,13 @@
       <div class="h-16 flex items-center gap-3 px-4 border-b border-white/10 flex-shrink-0">
         <div class="w-8 h-8 flex-shrink-0">
           <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="22" cy="30" r="14" stroke="white" stroke-width="3"/>
-            <circle cx="38" cy="30" r="14" stroke="#9ca3af" stroke-width="3"/>
-            <circle cx="30" cy="14" r="3" fill="white"/>
+            <circle cx="22" cy="30" r="14" stroke="white" stroke-width="3" />
+            <circle cx="38" cy="30" r="14" stroke="#9ca3af" stroke-width="3" />
+            <circle cx="30" cy="14" r="3" fill="white" />
           </svg>
         </div>
-        <div x-show="sidebarOpen" x-transition:enter="transition-opacity duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+        <div x-show="sidebarOpen" x-transition:enter="transition-opacity duration-200"
+          x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
           <p class="font-headline font-black text-white text-sm tracking-widest leading-none">LINORA</p>
           <p class="text-[10px] text-slate-400 uppercase tracking-widest mt-0.5">لوحة الإدارة</p>
         </div>
@@ -102,27 +139,33 @@
         <div x-show="sidebarOpen" class="px-3 mb-2 mt-2">
           <p class="text-xs font-bold uppercase tracking-widest text-slate-500">الرئيسية</p>
         </div>
-        <button @click="activeTab='dashboard'" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300"
+        <button @click="activeTab='dashboard'"
+          class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300"
           :class="activeTab==='dashboard' ? 'bg-white/20 font-semibold text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'">
           <i class="fa-solid fa-chart-simple text-sm flex-shrink-0 w-5 text-center"></i>
           <span x-show="sidebarOpen" class="text-sm">نظرة عامة</span>
         </button>
-        <button @click="activeTab='orders'" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300"
+        <button @click="activeTab='orders'"
+          class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300"
           :class="activeTab==='orders' ? 'bg-white/20 font-semibold text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'">
           <i class="fa-solid fa-file-invoice text-sm flex-shrink-0 w-5 text-center"></i>
           <span x-show="sidebarOpen" class="text-sm">طلبات العملاء</span>
-          <span x-show="sidebarOpen" class="ms-auto bg-white/20 text-white text-[10px] font-black px-2 py-0.5 rounded-full" x-text="totalOrders">0</span>
+          <span x-show="sidebarOpen"
+            class="ms-auto bg-white/20 text-white text-[10px] font-black px-2 py-0.5 rounded-full"
+            x-text="totalOrders">0</span>
         </button>
         <div x-show="sidebarOpen" class="px-3 mb-2 mt-4">
           <p class="text-xs font-bold uppercase tracking-widest text-slate-500">المنتجات</p>
         </div>
         <div x-show="!sidebarOpen" class="my-2 border-t border-white/10"></div>
-        <button @click="activeTab='products'" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300"
+        <button @click="activeTab='products'"
+          class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300"
           :class="activeTab==='products' ? 'bg-white/20 font-semibold text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'">
           <i class="fa-solid fa-box-archive text-sm flex-shrink-0 w-5 text-center"></i>
           <span x-show="sidebarOpen" class="text-sm">المنتجات الحالية</span>
         </button>
-        <button @click="activeTab='addProduct'" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300"
+        <button @click="activeTab='addProduct'"
+          class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300"
           :class="activeTab==='addProduct' ? 'bg-white/20 font-semibold text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'">
           <i class="fa-solid fa-circle-plus text-sm flex-shrink-0 w-5 text-center"></i>
           <span x-show="sidebarOpen" class="text-sm">إضافة منتج</span>
@@ -131,7 +174,8 @@
           <p class="text-xs font-bold uppercase tracking-widest text-slate-500">الإعدادات</p>
         </div>
         <div x-show="!sidebarOpen" class="my-2 border-t border-white/10"></div>
-        <button @click="activeTab='settings'" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300"
+        <button @click="activeTab='settings'"
+          class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-300"
           :class="activeTab==='settings' ? 'bg-white/20 font-semibold text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'">
           <i class="fa-solid fa-gear text-sm flex-shrink-0 w-5 text-center"></i>
           <span x-show="sidebarOpen" class="text-sm">إعدادات المتجر</span>
@@ -140,7 +184,8 @@
 
       <!-- Footer -->
       <div class="p-3 border-t border-white/10 flex-shrink-0">
-        <a href="index.html" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300">
+        <a href="index.html"
+          class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-300">
           <i class="fa-solid fa-store text-sm flex-shrink-0 w-5 text-center"></i>
           <span x-show="sidebarOpen" class="text-sm">العودة للمتجر</span>
         </a>
@@ -151,7 +196,8 @@
     <div class="flex-1 flex flex-col overflow-hidden min-w-0 bg-surface-container">
 
       <!-- HEADER -->
-      <header class="h-16 bg-surface/70 backdrop-blur border-b border-border-theme flex items-center px-6 gap-4 flex-shrink-0 z-20">
+      <header
+        class="h-16 bg-surface/70 backdrop-blur border-b border-border-theme flex items-center px-6 gap-4 flex-shrink-0 z-20">
         <button @click="sidebarOpen = !sidebarOpen"
           class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container hover:bg-primary hover:text-on-primary transition-all duration-300 flex-shrink-0">
           <i class="fa-solid fa-bars text-on-surface-variant"></i>
@@ -162,7 +208,10 @@
           <span x-text="tabLabel" class="font-semibold text-on-surface"></span>
         </div>
         <div class="ms-auto flex items-center gap-3">
-          <div x-show="toast.show" x-transition:enter="transition-all duration-300" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition-all duration-200" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
+          <div x-show="toast.show" x-transition:enter="transition-all duration-300"
+            x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition-all duration-200" x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
             class="bg-green-100 border border-green-200 text-green-800 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
             <i class="fa-solid fa-circle-check text-green-600"></i>
             <span x-text="toast.message"></span>
@@ -180,13 +229,15 @@
       <main class="flex-1 overflow-y-auto p-6 md:p-8">
 
         <!-- DASHBOARD TAB -->
-        <div x-show="activeTab==='dashboard'" x-transition:enter="transition-opacity duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+        <div x-show="activeTab==='dashboard'" x-transition:enter="transition-opacity duration-200"
+          x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
           <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
               <h1 class="text-2xl font-black font-headline text-on-surface">لوحة تحكم المتجر</h1>
               <p class="text-on-surface-variant text-sm mt-1">مرحباً! هنا متابعة طلبات العملاء وإدارة المعرض</p>
             </div>
-            <button @click="activeTab='addProduct'" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg active:scale-95 transition-all hover:bg-primary-dim">
+            <button @click="activeTab='addProduct'"
+              class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg active:scale-95 transition-all hover:bg-primary-dim">
               <i class="fa-solid fa-plus"></i>
               <span>إضافة منتج</span>
             </button>
@@ -197,7 +248,8 @@
               <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center mb-3">
                 <i class="fa-solid fa-bag-shopping text-on-primary text-base"></i>
               </div>
-              <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant mb-1">إجمالي الطلبات</p>
+              <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant mb-1">إجمالي الطلبات
+              </p>
               <p class="text-2xl font-black font-headline text-on-surface" id="stat-orders" x-text="totalOrders">0</p>
             </div>
             <div class="bg-surface p-5 rounded-2xl border border-border-theme shadow-sm hover:shadow-md transition-all">
@@ -205,28 +257,33 @@
                 <i class="fa-solid fa-circle-check text-white text-base"></i>
               </div>
               <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant mb-1">طلبات مكتملة</p>
-              <p class="text-2xl font-black font-headline text-on-surface" id="stat-confirmed" x-text="confirmedOrders">0</p>
+              <p class="text-2xl font-black font-headline text-on-surface" id="stat-confirmed" x-text="confirmedOrders">
+                0</p>
             </div>
             <div class="bg-surface p-5 rounded-2xl border border-border-theme shadow-sm hover:shadow-md transition-all">
               <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center mb-3">
                 <i class="fa-solid fa-clock text-white text-base"></i>
               </div>
               <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant mb-1">قيد الانتظار</p>
-              <p class="text-2xl font-black font-headline text-on-surface" id="stat-pending" x-text="pendingOrders">0</p>
+              <p class="text-2xl font-black font-headline text-on-surface" id="stat-pending" x-text="pendingOrders">0
+              </p>
             </div>
             <div class="bg-surface p-5 rounded-2xl border border-border-theme shadow-sm hover:shadow-md transition-all">
               <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center mb-3">
                 <i class="fa-solid fa-box text-white text-base"></i>
               </div>
               <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant mb-1">المنتجات</p>
-              <p class="text-2xl font-black font-headline text-on-surface" id="stat-products" x-text="totalProducts">0</p>
+              <p class="text-2xl font-black font-headline text-on-surface" id="stat-products" x-text="totalProducts">0
+              </p>
             </div>
           </div>
           <!-- Recent Orders -->
-          <div class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden">
+          <div
+            class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden">
             <div class="p-6 border-b border-border-theme flex items-center justify-between">
               <h2 class="text-lg font-black font-headline text-on-surface">آخر الطلبات</h2>
-              <button @click="activeTab='orders'" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-surface-container hover:bg-primary hover:text-on-primary font-bold text-xs transition-all duration-300">
+              <button @click="activeTab='orders'"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-surface-container hover:bg-primary hover:text-on-primary font-bold text-xs transition-all duration-300">
                 <span>عرض الكل</span>
                 <i class="fa-solid fa-arrow-left text-xs"></i>
               </button>
@@ -234,7 +291,8 @@
             <div class="overflow-x-auto">
               <table class="admin-table w-full">
                 <thead>
-                  <tr class="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] bg-surface-container-low/50">
+                  <tr
+                    class="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] bg-surface-container-low/50">
                     <th class="px-6 py-3">العميل</th>
                     <th class="px-6 py-3">المنتجات</th>
                     <th class="px-6 py-3">الإجمالي</th>
@@ -257,28 +315,34 @@
         </div>
 
         <!-- ORDERS TAB -->
-        <div x-show="activeTab==='orders'" x-transition:enter="transition-opacity duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+        <div x-show="activeTab==='orders'" x-transition:enter="transition-opacity duration-200"
+          x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
           <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
               <h1 class="text-2xl font-black font-headline text-on-surface">طلبات العملاء</h1>
               <p class="text-on-surface-variant text-sm mt-1">جميع الطلبات الواردة من المتجر</p>
             </div>
           </div>
-          <div class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden">
+          <div
+            class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden">
             <div class="p-6 border-b border-border-theme bg-surface-container-low/30 flex flex-wrap items-center gap-3">
               <div class="flex flex-wrap gap-2 bg-surface-container-low p-1.5 rounded-2xl border border-border-theme">
-                <button @click="orderFilter='all'; renderAdminOrders()" class="px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all"
+                <button @click="orderFilter='all'; renderAdminOrders()"
+                  class="px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all"
                   :class="orderFilter==='all' ? 'bg-primary text-on-primary shadow-lg' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'">الكل</button>
-                <button @click="orderFilter='pending'; renderAdminOrders()" class="px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all"
+                <button @click="orderFilter='pending'; renderAdminOrders()"
+                  class="px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all"
                   :class="orderFilter==='pending' ? 'bg-primary text-on-primary shadow-lg' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'">انتظار</button>
-                <button @click="orderFilter='confirmed'; renderAdminOrders()" class="px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all"
+                <button @click="orderFilter='confirmed'; renderAdminOrders()"
+                  class="px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all"
                   :class="orderFilter==='confirmed' ? 'bg-primary text-on-primary shadow-lg' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'">مكتمل</button>
               </div>
             </div>
             <div class="overflow-x-auto">
               <table class="admin-table w-full">
                 <thead>
-                  <tr class="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] bg-surface-container-low/50">
+                  <tr
+                    class="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] bg-surface-container-low/50">
                     <th class="px-6 py-4">العميل والاتصال</th>
                     <th class="px-6 py-4">العنوان</th>
                     <th class="px-6 py-4">المنتجات المطلوبة</th>
@@ -297,53 +361,65 @@
         </div>
 
         <!-- PRODUCTS TAB -->
-        <div x-show="activeTab==='products'" x-transition:enter="transition-opacity duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+        <div x-show="activeTab==='products'" x-transition:enter="transition-opacity duration-200"
+          x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
           <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
               <h1 class="text-2xl font-black font-headline text-on-surface">المنتجات الحالية</h1>
               <p class="text-on-surface-variant text-sm mt-1">جميع المنتجات المعروضة في المتجر</p>
             </div>
-            <button @click="activeTab='addProduct'" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg active:scale-95 transition-all hover:bg-primary-dim">
+            <button @click="activeTab='addProduct'"
+              class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg active:scale-95 transition-all hover:bg-primary-dim">
               <i class="fa-solid fa-plus"></i>
               <span>إضافة منتج جديد</span>
             </button>
           </div>
-          <div class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden">
+          <div
+            class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden">
             <div id="admin-products-list" class="p-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             </div>
           </div>
         </div>
 
         <!-- ADD PRODUCT TAB -->
-        <div x-show="activeTab==='addProduct'" x-transition:enter="transition-opacity duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+        <div x-show="activeTab==='addProduct'" x-transition:enter="transition-opacity duration-200"
+          x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
           <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
               <h1 class="text-2xl font-black font-headline text-on-surface">إضافة منتج جديد</h1>
               <p class="text-on-surface-variant text-sm mt-1">أضف منتجاً جديداً لمعرض المتجر</p>
             </div>
           </div>
-          <div class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden max-w-2xl">
+          <div
+            class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden max-w-2xl">
             <div class="p-8">
               <form id="admin-product-form" class="space-y-5">
                 <div>
-                  <label for="prod-title" class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">اسم المنتج</label>
+                  <label for="prod-title"
+                    class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">اسم
+                    المنتج</label>
                   <input type="text" id="prod-title" placeholder="مثال: حقيبة يد جلدية فاخرة" required
                     class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                   <div>
-                    <label for="prod-price" class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">السعر (جنيه)</label>
+                    <label for="prod-price"
+                      class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">السعر
+                      (جنيه)</label>
                     <input type="number" id="prod-price" placeholder="250" required
                       class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   </div>
                   <div>
-                    <label for="prod-stock" class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">المخزون</label>
+                    <label for="prod-stock"
+                      class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">المخزون</label>
                     <input type="number" id="prod-stock" placeholder="10" value="10" required
                       class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   </div>
                 </div>
                 <div>
-                  <label for="prod-category" class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">قسم المنتج</label>
+                  <label for="prod-category"
+                    class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">قسم
+                    المنتج</label>
                   <select id="prod-category" required
                     class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                     <option value="rings">خواتم</option>
@@ -356,28 +432,37 @@
                   </select>
                 </div>
                 <div id="prod-subcategory-wrapper" style="display: none;">
-                  <label for="prod-subcategory" class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">قسم فرعي للمنتج</label>
+                  <label for="prod-subcategory"
+                    class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">قسم فرعي
+                    للمنتج</label>
                   <select id="prod-subcategory"
                     class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                     <!-- Options populated dynamically -->
                   </select>
                 </div>
                 <div>
-                  <label for="prod-badge" class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">شارة (اختياري)</label>
+                  <label for="prod-badge"
+                    class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">شارة
+                    (اختياري)</label>
                   <input type="text" id="prod-badge" placeholder="مثال: الأكثر مبيعاً، جديد، عرض"
                     class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                 </div>
                 <div>
-                  <label for="prod-image" class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">رابط الصورة الأساسية (اختياري)</label>
+                  <label for="prod-image"
+                    class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">رابط الصورة
+                    الأساسية (اختياري)</label>
                   <input type="text" id="prod-image" placeholder="مثال: assets/bag.png"
                     class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   <p class="text-xs text-on-surface-variant mt-2">رابط الصورة للمنتج بخلفية بيضاء.</p>
                 </div>
                 <div>
-                  <label for="prod-hover-image" class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">رابط صورة اللبس/العارض عند التمرير (اختياري)</label>
+                  <label for="prod-hover-image"
+                    class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">رابط صورة
+                    اللبس/العارض عند التمرير (اختياري)</label>
                   <input type="text" id="prod-hover-image" placeholder="مثال: assets/bag_hover.png"
                     class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
-                  <p class="text-xs text-on-surface-variant mt-2">الصورة التي ستظهر للموديل وهو يرتدي المنتج عند تمرير الماوس.</p>
+                  <p class="text-xs text-on-surface-variant mt-2">الصورة التي ستظهر للموديل وهو يرتدي المنتج عند تمرير
+                    الماوس.</p>
                 </div>
                 <div class="pt-3">
                   <button type="submit"
@@ -392,18 +477,22 @@
         </div>
 
         <!-- SETTINGS TAB -->
-        <div x-show="activeTab==='settings'" x-transition:enter="transition-opacity duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+        <div x-show="activeTab==='settings'" x-transition:enter="transition-opacity duration-200"
+          x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
           <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div>
               <h1 class="text-2xl font-black font-headline text-on-surface">إعدادات المتجر</h1>
               <p class="text-on-surface-variant text-sm mt-1">ضبط إعدادات استقبال الطلبات</p>
             </div>
           </div>
-          <div class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden max-w-2xl">
+          <div
+            class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden max-w-2xl">
             <div class="p-8">
               <form id="admin-wa-form" class="space-y-5">
                 <div>
-                  <label for="admin-wa-number" class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">رقم الواتساب</label>
+                  <label for="admin-wa-number"
+                    class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">رقم
+                    الواتساب</label>
                   <div class="relative">
                     <span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">
                       <i class="fa-solid fa-phone text-xs"></i>
@@ -429,57 +518,78 @@
                 <i class="fa-solid fa-circle-info text-lg text-on-surface-variant mt-0.5"></i>
                 <div>
                   <p class="text-sm font-bold text-on-surface mb-1">كيف تعمل الطلبات؟</p>
-                  <p class="text-xs text-on-surface-variant leading-relaxed">عندما يقوم العميل بتأكيد الطلب في المتجر، سيتم إرسال تفاصيل الطلب مباشرة إلى رقم الواتساب المحدد أعلاه.</p>
+                  <p class="text-xs text-on-surface-variant leading-relaxed">عندما يقوم العميل بتأكيد الطلب في المتجر،
+                    سيتم إرسال تفاصيل الطلب مباشرة إلى رقم الواتساب المحدد أعلاه.</p>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- CATEGORY NAMES EDIT CARD -->
-          <div class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden max-w-2xl mt-8">
+          <div
+            class="bg-surface rounded-3xl border border-border-theme shadow-[0_12px_24px_-4px_rgba(42,43,81,0.06)] overflow-hidden max-w-2xl mt-8">
             <div class="p-8">
               <h2 class="text-lg font-bold text-on-surface mb-5">تعديل أسماء الأقسام</h2>
               <form id="admin-cats-form" class="space-y-5">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">الاسم الرئيسي لقسم الاكسسوارات</label>
-                    <input type="text" id="cat-name-main-accessories" placeholder="اكسسوارات" class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">الاسم
+                      الرئيسي لقسم الاكسسوارات</label>
+                    <input type="text" id="cat-name-main-accessories" placeholder="اكسسوارات"
+                      class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   </div>
                   <div>
-                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">الاسم الرئيسي لقسم الحقائب</label>
-                    <input type="text" id="cat-name-main-bags" placeholder="حقائب" class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">الاسم
+                      الرئيسي لقسم الحقائب</label>
+                    <input type="text" id="cat-name-main-bags" placeholder="حقائب"
+                      class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   </div>
                   <div>
-                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">خواتم</label>
-                    <input type="text" id="cat-name-rings" placeholder="خواتم" class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    <label
+                      class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">خواتم</label>
+                    <input type="text" id="cat-name-rings" placeholder="خواتم"
+                      class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   </div>
                   <div>
-                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">أساور</label>
-                    <input type="text" id="cat-name-bracelets" placeholder="أساور" class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    <label
+                      class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">أساور</label>
+                    <input type="text" id="cat-name-bracelets" placeholder="أساور"
+                      class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   </div>
                   <div>
-                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">حلقان</label>
-                    <input type="text" id="cat-name-earrings" placeholder="حلقان" class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    <label
+                      class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">حلقان</label>
+                    <input type="text" id="cat-name-earrings" placeholder="حلقان"
+                      class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   </div>
                   <div>
-                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">سلاسل</label>
-                    <input type="text" id="cat-name-necklaces" placeholder="سلاسل" class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    <label
+                      class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">سلاسل</label>
+                    <input type="text" id="cat-name-necklaces" placeholder="سلاسل"
+                      class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   </div>
                   <div>
-                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">أطقم</label>
-                    <input type="text" id="cat-name-sets" placeholder="طقم كامل (باكج 3 قطع)" class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    <label
+                      class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">أطقم</label>
+                    <input type="text" id="cat-name-sets" placeholder="طقم كامل (باكج 3 قطع)"
+                      class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   </div>
                   <div>
-                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">حقائب (داخل قسم الحقائب)</label>
-                    <input type="text" id="cat-name-bags" placeholder="حقائب" class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">حقائب
+                      (داخل قسم الحقائب)</label>
+                    <input type="text" id="cat-name-bags" placeholder="حقائب"
+                      class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   </div>
                   <div>
-                    <label class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">محفظة</label>
-                    <input type="text" id="cat-name-wallets" placeholder="محفظة" class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    <label
+                      class="block text-xs font-black uppercase tracking-widest text-on-surface-variant mb-2">محفظة</label>
+                    <input type="text" id="cat-name-wallets" placeholder="محفظة"
+                      class="w-full bg-surface border border-border-theme rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                   </div>
                 </div>
                 <div class="pt-3">
-                  <button type="submit" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-sm shadow-lg active:scale-95 transition-all hover:bg-primary-dim flex items-center gap-2">
+                  <button type="submit"
+                    class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-sm shadow-lg active:scale-95 transition-all hover:bg-primary-dim flex items-center gap-2">
                     <i class="fa-solid fa-floppy-disk"></i>
                     <span>حفظ أسماء الأقسام</span>
                   </button>
@@ -494,6 +604,8 @@
   </div>
 
   <!-- Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="app.js"></script>
   <script>
     function adminApp() {
@@ -506,8 +618,12 @@
         products: [],
         init() {
           this.loadData();
-          window.addEventListener('storage', () => this.loadData());
-          
+          // الاستماع اللحظي لسحابة Firebase لتحديث جدول الطلبات والإحصائيات فوراً
+          if (typeof db !== 'undefined') {
+            db.ref("orders").on("value", () => { this.loadData(); });
+            db.ref("products").on("value", () => { this.loadData(); });
+          }
+
           // Hook into global methods to refresh Alpine stats
           const originalDeleteOrder = window.deleteOrder;
           window.deleteOrder = (id) => {
@@ -515,20 +631,20 @@
             this.loadData();
             this.showToast('تم حذف الطلب بنجاح');
           };
-          
+
           const originalDeleteProduct = window.deleteProduct;
           window.deleteProduct = (id) => {
             if (originalDeleteProduct) originalDeleteProduct(id);
             this.loadData();
             this.showToast('تم حذف المنتج بنجاح');
           };
-          
+
           const originalUpdateProductInline = window.updateProductInline;
           window.updateProductInline = (id, field, value) => {
             if (originalUpdateProductInline) originalUpdateProductInline(id, field, value);
             this.loadData();
           };
-          
+
           // Listen to form submissions
           const productForm = document.getElementById("admin-product-form");
           if (productForm) {
@@ -539,7 +655,7 @@
               }, 100);
             });
           }
-          
+
           const waForm = document.getElementById("admin-wa-form");
           if (waForm) {
             waForm.addEventListener("submit", () => {
@@ -553,14 +669,14 @@
           this.updateDashboardPreview();
         },
         loadData() {
-          this.orders = JSON.parse(localStorage.getItem("orders") || "[]");
-          this.products = JSON.parse(localStorage.getItem("products") || "[]");
+          this.orders = typeof getOrders === 'function' ? getOrders() : (JSON.parse(localStorage.getItem("orders") || "[]"));
+          this.products = typeof getProducts === 'function' ? getProducts() : (JSON.parse(localStorage.getItem("products") || "[]"));
           this.updateDashboardPreview();
         },
         updateDashboardPreview() {
           const previewContainer = document.getElementById("dashboard-orders-preview");
           if (!previewContainer) return;
-          
+
           if (this.orders.length === 0) {
             previewContainer.innerHTML = `
               <tr>
@@ -574,20 +690,20 @@
             `;
             return;
           }
-          
+
           previewContainer.innerHTML = "";
           // Show up to 5 latest orders
           const recentOrders = this.orders.slice(0, 5);
           recentOrders.forEach(order => {
             const row = document.createElement("tr");
             row.className = "hover:bg-surface-container-low/20 transition-colors group";
-            
+
             const itemsText = order.items.map(item => `${item.title} (${item.quantity}×)`).join(", ");
-            
-            const statusClass = (order.status === 'مكتمل' || order.status === 'Confirmed' || order.status === 'Completed') 
-              ? 'bg-green-50 text-green-700 border border-green-100' 
+
+            const statusClass = (order.status === 'مكتمل' || order.status === 'Confirmed' || order.status === 'Completed')
+              ? 'bg-green-50 text-green-700 border border-green-100'
               : 'bg-amber-50 text-amber-700 border border-amber-100';
-            
+
             row.innerHTML = `
               <td class="px-6 py-4 font-bold text-on-surface">${order.customerName}</td>
               <td class="px-6 py-4 text-on-surface-variant max-w-xs truncate">${itemsText}</td>
@@ -624,5 +740,8 @@
       }
     }
   </script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 </body>
+
 </html>

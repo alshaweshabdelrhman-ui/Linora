@@ -113,38 +113,78 @@ const DEFAULT_PRODUCTS = [
     }
 ];
 
-// Initialize localStorage if empty or migrate if using old schema
-const existingProducts = localStorage.getItem("products") ? JSON.parse(localStorage.getItem("products")) : [];
-const hasNewCategory = existingProducts.some(p => p.category === 'bracelets' || p.category === 'bags_standard');
-const hasStockField = existingProducts.every(p => p.stock !== undefined);
-const hasHoverImage = existingProducts.every(p => p.hoverImage !== undefined);
-const hasSubcategoryField = existingProducts.every(p => p.subcategory !== undefined);
+// ==========================================================================
+// 1. إعدادات الربط بـ Firebase Realtime Database
+// ==========================================================================
+const firebaseConfig = {
+    apiKey: "AIzaSyDrLkVcmGoV6CempUoLLPvP0CjZ33IzDkE",
+    authDomain: "linora-bb1c4.firebaseapp.com",
+    databaseURL: "https://linora-bb1c4-default-rtdb.firebaseio.com",
+    projectId: "linora-bb1c4",
+    storageBucket: "linora-bb1c4.firebasestorage.app",
+    messagingSenderId: "794167792998",
+    appId: "1:794167792998:web:4e18092413723053e964a7",
+    measurementId: "G-09GSJMLH3Q"
+};
 
-if (!localStorage.getItem("products") || !hasNewCategory) {
-    localStorage.setItem("products", JSON.stringify(DEFAULT_PRODUCTS));
-} else if (!hasStockField || !hasHoverImage || !hasSubcategoryField) {
-    const migrated = existingProducts.map(p => ({
-        ...p,
-        stock: p.stock !== undefined ? p.stock : 10,
-        hoverImage: p.hoverImage !== undefined ? p.hoverImage : (p.image.replace('.png', '_hover.png') || p.image),
-        subcategory: p.subcategory !== undefined ? p.subcategory : ""
-    }));
-    localStorage.setItem("products", JSON.stringify(migrated));
-}
+// تشغيل اتصال Firebase
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// ذاكرة مؤقتة لسرعة التصفح
+let cloudProducts = null;
+let cloudOrders = null;
+
+// الاستماع اللحظي لتحديثات المنتجات من السحابة
+db.ref("products").on("value", (snapshot) => {
+    const data = snapshot.val();
+    if (data) {
+        cloudProducts = data;
+        localStorage.setItem("products", JSON.stringify(data));
+    } else {
+        // لو قاعدة البيانات لسه فاضية لأول مرة، بنرفع المنتجات الافتراضية ليها
+        cloudProducts = DEFAULT_PRODUCTS;
+        db.ref("products").set(DEFAULT_PRODUCTS);
+    }
+
+    // تحديث شاشة العميل فوراً لما الأدمن يغير سعر أو يضيف منتج
+    if (typeof renderProducts === "function" && document.getElementById("products-grid")) {
+        const activeFilterBtn = document.querySelector(".filter-btn.active");
+        const currentFilter = activeFilterBtn ? activeFilterBtn.getAttribute("data-filter") : "all";
+        renderProducts(currentFilter);
+    }
+    // تحديث شاشة الأدمن فوراً
+    if (typeof renderAdminProducts === "function" && document.getElementById("admin-products-list")) {
+        renderAdminProducts();
+    }
+});
+
+// الاستماع اللحظي للطلبات الواردة من العملاء
+db.ref("orders").on("value", (snapshot) => {
+    cloudOrders = snapshot.val() || [];
+    localStorage.setItem("orders", JSON.stringify(cloudOrders));
+    if (typeof renderAdminOrders === "function" && document.getElementById("admin-orders-table")) {
+        renderAdminOrders();
+    }
+});
+
+// إعدادات الواتساب الافتراضية
 if (!localStorage.getItem("whatsapp_number")) {
-    localStorage.setItem("whatsapp_number", "201000000000"); // Default WhatsApp
-}
-if (!localStorage.getItem("orders")) {
-    localStorage.setItem("orders", JSON.stringify([]));
+    localStorage.setItem("whatsapp_number", "201000000000");
 }
 
-// Get Data from LocalStorage
+// ==========================================================================
+// دوال جلب وحفظ البيانات (محدثة لتعمل مع السحابة مباشرة)
+// ==========================================================================
 function getProducts() {
-    return JSON.parse(localStorage.getItem("products"));
+    if (cloudProducts) return cloudProducts;
+    return localStorage.getItem("products") ? JSON.parse(localStorage.getItem("products")) : DEFAULT_PRODUCTS;
 }
 
 function saveProducts(productsList) {
+    cloudProducts = productsList;
     localStorage.setItem("products", JSON.stringify(productsList));
+    db.ref("products").set(productsList); // الرفع للسحابة فوراً
 }
 
 function getWhatsappNumber() {
@@ -156,13 +196,32 @@ function saveWhatsappNumber(num) {
 }
 
 function getOrders() {
-    return JSON.parse(localStorage.getItem("orders"));
+    if (cloudOrders) return cloudOrders;
+    return localStorage.getItem("orders") ? JSON.parse(localStorage.getItem("orders")) : [];
 }
 
 function saveOrders(ordersList) {
+    cloudOrders = ordersList;
     localStorage.setItem("orders", JSON.stringify(ordersList));
+    db.ref("orders").set(ordersList); // إرسال الأوردر للأدمن في السحابة فوراً
 }
 
+// ==========================================================================
+// إضافة ميزة الصعود لأول الصفحة بنعومة عند الضغط على "الرئيسية"
+// ==========================================================================
+document.addEventListener("DOMContentLoaded", () => {
+    const homeLinks = document.querySelectorAll('[data-i18n="nav_home"]');
+    homeLinks.forEach(link => {
+        link.addEventListener("click", (e) => {
+            if (!window.location.pathname.includes("index.html") && window.location.pathname !== "/" && window.location.pathname !== "") {
+                window.location.href = "index.html";
+            } else {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        });
+    });
+});
 // ==========================================================================
 // 2. Shopping Cart Logic (برمجة سلة المشتريات)
 // ==========================================================================
@@ -441,7 +500,7 @@ function getTranslation(key) {
         if (customTrans[key]) {
             return customTrans[key];
         }
-    } catch (e) {}
+    } catch (e) { }
     return TRANSLATIONS[currentLanguage][key] || key;
 }
 
@@ -450,16 +509,16 @@ function setLanguage(lang) {
     localStorage.setItem("lang", lang);
     document.documentElement.setAttribute("lang", lang);
     document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    
+
     // Translate title
     document.title = getTranslation("title");
-    
+
     // Translate elements
     document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         el.textContent = getTranslation(key);
     });
-    
+
     // Translate placeholders
     document.querySelectorAll("[placeholder]").forEach(el => {
         if (el.id === "prod-title") {
@@ -484,20 +543,20 @@ function setLanguage(lang) {
     if (langBtn) {
         langBtn.textContent = lang === "ar" ? "EN" : "العربية";
     }
-    
+
     // Re-render storefront components
     if (productsGrid) {
         const activeFilterBtn = document.querySelector(".filter-btn.active");
         const currentFilter = activeFilterBtn ? activeFilterBtn.getAttribute("data-filter") : "all";
         renderProducts(currentFilter);
     }
-    
+
     // Re-render admin components if present
     if (document.getElementById("admin-orders-table")) {
         renderAdminOrders();
         renderAdminProducts();
     }
-    
+
     updateCartUI();
 }
 
@@ -524,7 +583,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Apply saved language & theme
     setLanguage(currentLanguage);
     setTheme(currentTheme);
-    
+
     // Setup toggle listeners
     const langToggleBtn = document.getElementById("lang-toggle-btn");
     if (langToggleBtn) {
@@ -532,13 +591,13 @@ document.addEventListener("DOMContentLoaded", () => {
             setLanguage(currentLanguage === "ar" ? "en" : "ar");
         });
     }
-    
+
 
 
     // Only run storefront logic if storefront elements exist
     if (productsGrid || cartDrawer) {
         setupStorefrontEventListeners();
-        
+
         // Handle accessories.html initial state and subcategory query parameters
         if (window.location.pathname.includes("accessories.html")) {
             const urlParams = new URLSearchParams(window.location.search);
@@ -550,7 +609,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 filterByGroup('accessories');
             }
         }
-        
+
         // Handle bags.html initial state and subcategory query parameters
         if (window.location.pathname.includes("bags.html")) {
             const urlParams = new URLSearchParams(window.location.search);
@@ -563,7 +622,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
     }
-    
+
     // If we are on the admin page, load admin dashboard
     if (document.getElementById("admin-orders-table")) {
         initAdminDashboard();
@@ -574,18 +633,18 @@ document.addEventListener("DOMContentLoaded", () => {
 function renderProducts(filter = "all") {
     if (!productsGrid) return;
     productsGrid.innerHTML = "";
-    
+
     const isAccessoriesPage = window.location.pathname.includes("accessories.html");
     const isBagsPage = window.location.pathname.includes("bags.html");
-    
+
     if (filter === "all") {
         if (isAccessoriesPage) filter = "accessories_all";
         else if (isBagsPage) filter = "bags_all";
     }
-    
+
     const currentProducts = getProducts();
     let filteredProducts = currentProducts;
-    
+
     if (filter === "accessories_all") {
         const accessoryCategories = ["rings", "bracelets", "earrings", "necklaces", "sets"];
         filteredProducts = currentProducts.filter(p => accessoryCategories.includes(p.category));
@@ -595,16 +654,16 @@ function renderProducts(filter = "all") {
     } else if (filter !== "all") {
         filteredProducts = currentProducts.filter(p => p.category === filter || p.subcategory === filter);
     }
-        
+
     if (filteredProducts.length === 0) {
         productsGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0;">${getTranslation("no_products")}</p>`;
         return;
     }
-    
+
     filteredProducts.forEach(product => {
         const card = document.createElement("div");
         card.className = "product-card";
-        
+
         let displayTitle = product.title;
         if (currentLanguage === "en") {
             if (product.title === "خاتم ملكي ذهبي مرصع بالكريستال") displayTitle = "Royal Golden Crystal Ring";
@@ -618,7 +677,7 @@ function renderProducts(filter = "all") {
 
         const categoryKey = `category_${product.category}`;
         const translatedCat = getTranslation(categoryKey);
-        
+
         const stockCount = product.stock !== undefined ? product.stock : 10;
         const isOutOfStock = stockCount <= 0;
         const stockHtml = isOutOfStock
@@ -658,7 +717,7 @@ function getCategoryArabicName(category) {
     return getTranslation(categoryKey);
 }
 
-window.filterByGroup = function(group) {
+window.filterByGroup = function (group) {
     // 1. Update Group Tabs UI
     const groupTabs = document.querySelectorAll(".group-tab");
     groupTabs.forEach(tab => {
@@ -688,7 +747,7 @@ window.filterByGroup = function(group) {
     filterProductsByCategory(defaultFilter);
 };
 
-window.filterProductsByCategory = function(category) {
+window.filterProductsByCategory = function (category) {
     // Update Sub-Categories Buttons UI
     const filterBtns = document.querySelectorAll(".filter-btn");
     filterBtns.forEach(btn => {
@@ -712,7 +771,7 @@ function renderNestedSubfilters(parentCategory) {
 
     // Clear previous subfilters
     nestedContainer.innerHTML = "";
-    
+
     // Check if there are subcategories for this category
     const subcats = SUBCATEGORIES[parentCategory];
     if (!subcats) {
@@ -746,7 +805,7 @@ function renderNestedSubfilters(parentCategory) {
         allBtn.style.backgroundColor = "var(--primary-color)";
         allBtn.style.color = "#ffffff";
         allBtn.style.borderColor = "var(--primary-color)";
-        
+
         renderProducts(parentCategory);
     });
     nestedContainer.appendChild(allBtn);
@@ -764,7 +823,7 @@ function renderNestedSubfilters(parentCategory) {
         btn.style.cursor = "pointer";
         btn.style.transition = "var(--transition-smooth)";
         btn.textContent = currentLanguage === "ar" ? sub.ar : sub.en;
-        
+
         btn.addEventListener("click", () => {
             const btns = nestedContainer.querySelectorAll("button");
             btns.forEach(b => {
@@ -777,7 +836,7 @@ function renderNestedSubfilters(parentCategory) {
             btn.style.backgroundColor = "var(--primary-color)";
             btn.style.color = "#ffffff";
             btn.style.borderColor = "var(--primary-color)";
-            
+
             renderProducts(sub.value);
         });
         nestedContainer.appendChild(btn);
@@ -807,14 +866,14 @@ function setupStorefrontEventListeners() {
     }
 }
 
-window.addToCart = function(productId) {
+window.addToCart = function (productId) {
     const currentProducts = getProducts();
     const product = currentProducts.find(p => p.id === productId);
     if (!product) return;
-    
+
     const stockCount = product.stock !== undefined ? product.stock : 10;
     const cartItem = cart.find(item => item.id === productId);
-    
+
     if (cartItem) {
         if (cartItem.quantity >= stockCount) {
             alert(getTranslation("not_enough_stock"));
@@ -831,29 +890,29 @@ window.addToCart = function(productId) {
             quantity: 1
         });
     }
-    
+
     saveCart(cart);
     updateCartUI();
     document.body.classList.add("cart-open");
 };
 
-window.changeQuantity = function(productId, delta) {
+window.changeQuantity = function (productId, delta) {
     const cartItem = cart.find(item => item.id === productId);
     if (!cartItem) return;
-    
+
     if (delta > 0) {
         const currentProducts = getProducts();
         const product = currentProducts.find(p => p.id === productId);
         const stockCount = product && product.stock !== undefined ? product.stock : 10;
-        
+
         if (cartItem.quantity >= stockCount) {
             alert(getTranslation("not_enough_stock"));
             return;
         }
     }
-    
+
     cartItem.quantity += delta;
-    
+
     if (cartItem.quantity <= 0) {
         removeFromCart(productId);
     } else {
@@ -862,7 +921,7 @@ window.changeQuantity = function(productId, delta) {
     }
 };
 
-window.removeFromCart = function(productId) {
+window.removeFromCart = function (productId) {
     cart = cart.filter(item => item.id !== productId);
     saveCart(cart);
     updateCartUI();
@@ -871,20 +930,20 @@ window.removeFromCart = function(productId) {
 function updateCartUI() {
     if (!cartItemsContainer) return;
     cartItemsContainer.innerHTML = "";
-    
+
     let totalItems = 0;
     let totalPrice = 0;
-    
+
     if (cart.length === 0) {
         cartItemsContainer.innerHTML = `<div class="cart-empty-message">${getTranslation("empty_cart")}</div>`;
         if (checkoutBtn) checkoutBtn.style.display = "none";
     } else {
         if (checkoutBtn) checkoutBtn.style.display = "flex";
-        
+
         cart.forEach(item => {
             totalItems += item.quantity;
             totalPrice += item.price * item.quantity;
-            
+
             let displayTitle = item.title;
             if (currentLanguage === "en") {
                 if (item.title === "خاتم ملكي ذهبي مرصع بالكريستال") displayTitle = "Royal Golden Crystal Ring";
@@ -914,12 +973,12 @@ function updateCartUI() {
             cartItemsContainer.appendChild(itemElement);
         });
     }
-    
+
     cartCountElements.forEach(el => {
         el.textContent = totalItems;
         el.style.display = totalItems > 0 ? "flex" : "none";
     });
-    
+
     if (cartTotalElement) {
         cartTotalElement.textContent = totalPrice + " " + getTranslation("cart_currency");
     }
@@ -939,12 +998,12 @@ function checkAdminAuth() {
     const isAuth = sessionStorage.getItem("admin_authenticated") === "true";
     const adminContainer = document.querySelector(".admin-container");
     if (!adminContainer) return isAuth;
-    
+
     let loginOverlay = document.getElementById("admin-login-overlay");
-    
+
     if (!isAuth) {
         adminContainer.style.display = "none";
-        
+
         if (!loginOverlay) {
             loginOverlay = document.createElement("div");
             loginOverlay.className = "login-overlay";
@@ -977,12 +1036,12 @@ function checkAdminAuth() {
                 </div>
             `;
             document.body.appendChild(loginOverlay);
-            
+
             document.getElementById("admin-login-form").addEventListener("submit", (e) => {
                 e.preventDefault();
                 const user = document.getElementById("login-username").value;
                 const pass = document.getElementById("login-password").value;
-                
+
                 if (user === "MeshBoo" && pass === "123DodeCool") {
                     sessionStorage.setItem("admin_authenticated", "true");
                     loginOverlay.remove();
@@ -1002,7 +1061,7 @@ function checkAdminAuth() {
     return isAuth;
 }
 
-window.loadCustomCategoryNames = function() {
+window.loadCustomCategoryNames = function () {
     const customTrans = JSON.parse(localStorage.getItem("custom_translations")) || {};
     const categories = {
         rings: "cat-name-rings",
@@ -1015,7 +1074,7 @@ window.loadCustomCategoryNames = function() {
         main_accessories: "cat-name-main-accessories",
         main_bags: "cat-name-main-bags"
     };
-    
+
     for (const [key, id] of Object.entries(categories)) {
         const input = document.getElementById(id);
         if (input) {
@@ -1034,7 +1093,7 @@ window.loadCustomCategoryNames = function() {
     }
 };
 
-window.saveCustomCategoryNames = function(event) {
+window.saveCustomCategoryNames = function (event) {
     if (event) event.preventDefault();
     const customTrans = JSON.parse(localStorage.getItem("custom_translations")) || {};
     const categories = {
@@ -1048,7 +1107,7 @@ window.saveCustomCategoryNames = function(event) {
         main_accessories: "cat-name-main-accessories",
         main_bags: "cat-name-main-bags"
     };
-    
+
     for (const [key, id] of Object.entries(categories)) {
         const input = document.getElementById(id);
         if (input) {
@@ -1094,7 +1153,7 @@ window.saveCustomCategoryNames = function(event) {
             }
         }
     }
-    
+
     localStorage.setItem("custom_translations", JSON.stringify(customTrans));
     alert(currentLanguage === "ar" ? "تم حفظ أسماء الأقسام بنجاح!" : "Category names saved successfully!");
     location.reload();
@@ -1102,29 +1161,29 @@ window.saveCustomCategoryNames = function(event) {
 
 function initAdminDashboard() {
     if (!checkAdminAuth()) return;
-    
+
     renderAdminOrders();
     renderAdminProducts();
-    
+
     // Apply dynamic classes for current language
     setTheme(localStorage.getItem("theme") || "light");
     setLanguage(localStorage.getItem("lang") || "ar");
-    
+
     // Load custom category names
     loadCustomCategoryNames();
-    
+
     // Category form listener
     const catsForm = document.getElementById("admin-cats-form");
     if (catsForm) {
         catsForm.addEventListener("submit", saveCustomCategoryNames);
     }
-    
+
     // Load current WhatsApp settings
     const waInput = document.getElementById("admin-wa-number");
     if (waInput) {
         waInput.value = getWhatsappNumber();
     }
-    
+
     // WhatsApp save button listener
     const waForm = document.getElementById("admin-wa-form");
     if (waForm) {
@@ -1135,7 +1194,7 @@ function initAdminDashboard() {
             alert(getTranslation("admin_saved_wa"));
         });
     }
-    
+
     // Dynamic subcategory dropdown population
     const prodCategorySelect = document.getElementById("prod-category");
     const prodSubcategoryWrapper = document.getElementById("prod-subcategory-wrapper");
@@ -1171,7 +1230,7 @@ function initAdminDashboard() {
     if (productForm) {
         productForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            
+
             const title = document.getElementById("prod-title").value;
             const price = parseFloat(document.getElementById("prod-price").value);
             const stock = parseInt(document.getElementById("prod-stock").value) || 0;
@@ -1181,14 +1240,14 @@ function initAdminDashboard() {
             let image = document.getElementById("prod-image").value;
             const hoverImageInput = document.getElementById("prod-hover-image");
             let hoverImage = hoverImageInput ? hoverImageInput.value : "";
-            
+
             if (!image) {
                 image = `assets/${category === 'bags' ? 'bag' : category === 'rings' ? 'ring' : category === 'earrings' ? 'earrings' : 'necklace'}.png`;
             }
             if (!hoverImage) {
                 hoverImage = image;
             }
-            
+
             const productsList = getProducts();
             const newProduct = {
                 id: Date.now(),
@@ -1201,10 +1260,10 @@ function initAdminDashboard() {
                 image: image,
                 hoverImage: hoverImage
             };
-            
+
             productsList.push(newProduct);
             saveProducts(productsList);
-            
+
             alert(getTranslation("admin_added_prod"));
             productForm.reset();
             if (updateSubcategoryDropdown) {
@@ -1213,7 +1272,7 @@ function initAdminDashboard() {
             renderAdminProducts();
         });
     }
-    
+
     // Logout button listener
     const logoutBtn = document.getElementById("admin-logout-btn");
     if (logoutBtn) {
@@ -1228,21 +1287,21 @@ function initAdminDashboard() {
 function renderAdminOrders() {
     const ordersTableBody = document.getElementById("admin-orders-table");
     if (!ordersTableBody) return;
-    
+
     ordersTableBody.innerHTML = "";
     const orders = getOrders();
-    
+
     if (orders.length === 0) {
         ordersTableBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">${getTranslation("admin_no_orders")}</td></tr>`;
         return;
     }
-    
+
     orders.forEach(order => {
         const row = document.createElement("tr");
-        
+
         // Format items list for table cell
         let itemsHtml = order.items.map(item => `${item.title} (${item.quantity}×)`).join("<br>");
-        
+
         row.innerHTML = `
             <td><strong>${order.customerName}</strong><br><small>${order.customerPhone}</small></td>
             <td><small>${order.customerAddress}</small></td>
@@ -1258,7 +1317,7 @@ function renderAdminOrders() {
 }
 
 // Delete an order
-window.deleteOrder = function(orderId) {
+window.deleteOrder = function (orderId) {
     if (!confirm(getTranslation("admin_delete_order_confirm"))) return;
     let orders = getOrders();
     orders = orders.filter(o => o.id !== orderId);
@@ -1270,16 +1329,16 @@ window.deleteOrder = function(orderId) {
 function renderAdminProducts() {
     const productsListContainer = document.getElementById("admin-products-list");
     if (!productsListContainer) return;
-    
+
     productsListContainer.innerHTML = "";
     const productsList = getProducts();
-    
+
     productsList.forEach(product => {
         const item = document.createElement("div");
         item.className = "admin-product-item";
-        
+
         const currentStock = product.stock !== undefined ? product.stock : 10;
-        
+
         item.innerHTML = `
             <img src="${product.image}" alt="${product.title}" onerror="this.src='https://placehold.co/50x50?text=product'">
             <div class="admin-product-item-info">
@@ -1300,7 +1359,7 @@ function renderAdminProducts() {
 }
 
 // Inline edit helper
-window.updateProductInline = function(productId, field, value) {
+window.updateProductInline = function (productId, field, value) {
     let productsList = getProducts();
     const product = productsList.find(p => p.id === productId);
     if (product) {
@@ -1316,7 +1375,7 @@ window.updateProductInline = function(productId, field, value) {
 };
 
 // Delete a product
-window.deleteProduct = function(productId) {
+window.deleteProduct = function (productId) {
     if (!confirm(getTranslation("admin_delete_product_confirm"))) return;
     let productsList = getProducts();
     productsList = productsList.filter(p => p.id !== productId);
