@@ -114,72 +114,16 @@ const DEFAULT_PRODUCTS = [
 ];
 
 // ==========================================================================
-// 1. إعدادات الربط بـ Firebase Realtime Database
+// 1. إعدادات تخزين البيانات محلياً (Offline LocalStorage Settings)
 // ==========================================================================
-const firebaseConfig = {
-    apiKey: "AIzaSyDrLkVcmGoV6CempUoLLPvP0CjZ33IzDkE",
-    authDomain: "linora-bb1c4.firebaseapp.com",
-    databaseURL: "https://linora-bb1c4-default-rtdb.firebaseio.com",
-    projectId: "linora-bb1c4",
-    storageBucket: "linora-bb1c4.firebasestorage.app",
-    messagingSenderId: "794167792998",
-    appId: "1:794167792998:web:4e18092413723053e964a7",
-    measurementId: "G-09GSJMLH3Q"
-};
-
-// تشغيل اتصال Firebase
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-
-// ذاكرة مؤقتة لسرعة التصفح
-let cloudProducts = null;
-let cloudOrders = null;
-
-// الاستماع اللحظي لتحديثات المنتجات من السحابة
-db.ref("products").on("value", (snapshot) => {
-    const data = snapshot.val();
-    if (data) {
-        cloudProducts = Array.isArray(data) ? data : Object.values(data);
-        localStorage.setItem("products", JSON.stringify(cloudProducts));
-    }
-
-    // تحديث شاشة العميل وعرض الكل فوراً
-    if (typeof renderProducts === "function" && document.getElementById("products-grid")) {
-        renderProducts("all");
-    }
-
-    // تحديث شاشة الأدمن فوراً لو موجودة
-    if (typeof renderAdminProducts === "function" && document.getElementById("admin-products-list")) {
-        renderAdminProducts();
-    }
-});
-// تحديث شاشة العميل فوراً وعرض الكل
-if (typeof renderProducts === "function" && document.getElementById("products-grid")) {
-    renderProducts("all");
-}
-
-// تحديث شاشة الأدمن فوراً لو موجودة
-if (typeof renderAdminProducts === "function" && document.getElementById("admin-products-list")) {
-    renderAdminProducts();
-}
-
-
-// الاستماع اللحظي للطلبات الواردة من العملاء
-db.ref("orders").on("value", (snapshot) => {
-    cloudOrders = snapshot.val() || [];
-    localStorage.setItem("orders", JSON.stringify(cloudOrders));
-    if (typeof renderAdminOrders === "function" && document.getElementById("admin-orders-table")) {
-        renderAdminOrders();
-    }
-});
 
 // إعدادات الواتساب الافتراضية
-if (!localStorage.getItem("whatsapp_number")) {
-    localStorage.setItem("whatsapp_number", "201000000000");
+if (!localStorage.getItem("whatsapp_number") || localStorage.getItem("whatsapp_number") === "201000000000") {
+    localStorage.setItem("whatsapp_number", "201019085157");
 }
 
 // ==========================================================================
-// دوال جلب وحفظ البيانات (محدثة لتعمل مع السحابة مباشرة)
+// دوال جلب وحفظ البيانات محلياً
 // ==========================================================================
 function getProducts() {
     const local = localStorage.getItem("products");
@@ -189,14 +133,11 @@ function getProducts() {
             if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         } catch (e) { }
     }
-    if (cloudProducts && Array.isArray(cloudProducts) && cloudProducts.length > 0) return cloudProducts;
     return typeof DEFAULT_PRODUCTS !== 'undefined' ? DEFAULT_PRODUCTS : [];
 }
 
 function saveProducts(productsList) {
-    cloudProducts = productsList;
     localStorage.setItem("products", JSON.stringify(productsList));
-    db.ref("products").set(productsList); // الرفع للسحابة فوراً
 }
 
 function getWhatsappNumber() {
@@ -208,52 +149,13 @@ function saveWhatsappNumber(num) {
 }
 
 function getOrders() {
-    if (cloudOrders) return cloudOrders;
     return localStorage.getItem("orders") ? JSON.parse(localStorage.getItem("orders")) : [];
 }
 
 function saveOrders(ordersList) {
-    cloudOrders = ordersList;
     localStorage.setItem("orders", JSON.stringify(ordersList));
-    db.ref("orders").set(ordersList); // إرسال الأوردر للأدمن في السحابة فوراً
 }
 
-// ==========================================================================
-// إضافة ميزة الصعود لأول الصفحة بنعومة عند الضغط على "الرئيسية"
-// ==========================================================================
-document.addEventListener("DOMContentLoaded", () => {
-    // Apply saved language & theme
-    setLanguage(currentLanguage);
-    setTheme(currentTheme);
-
-    const langToggleBtn = document.getElementById("lang-toggle-btn");
-    if (langToggleBtn) {
-        langToggleBtn.addEventListener("click", () => {
-            setLanguage(currentLanguage === "ar" ? "en" : "ar");
-        });
-    }
-
-    if (productsGrid || cartDrawer) {
-        setupStorefrontEventListeners();
-        renderProducts("all");
-    }
-
-    if (document.getElementById("admin-orders-table")) {
-        initAdminDashboard();
-    }
-
-    const homeLinks = document.querySelectorAll('[data-i18n="nav_home"]');
-    homeLinks.forEach(link => {
-        link.addEventListener("click", (e) => {
-            if (!window.location.pathname.includes("index.html") && window.location.pathname !== "/" && window.location.pathname !== "") {
-                window.location.href = "index.html";
-            } else {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            }
-        });
-    });
-});
 // ==========================================================================
 // 2. Shopping Cart Logic (برمجة سلة المشتريات)
 // ==========================================================================
@@ -562,7 +464,7 @@ function setLanguage(lang) {
         } else if (el.id === "prod-image") {
             el.setAttribute("placeholder", currentLanguage === "ar" ? "مثال: assets/ring.png" : "e.g. assets/ring.png");
         } else if (el.id === "admin-wa-number") {
-            el.setAttribute("placeholder", "201000000000");
+            el.setAttribute("placeholder", "201019085157");
         } else if (el.id === "login-username") {
             el.setAttribute("placeholder", currentLanguage === "ar" ? "اسم المستخدم" : "Username");
         } else if (el.id === "login-password") {
@@ -653,10 +555,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // If we are on the admin page, load admin dashboard
-    if (document.getElementById("admin-orders-table")) {
-        initAdminDashboard();
-    }
+    // Smooth scroll to top for home navigation links
+    const homeLinks = document.querySelectorAll('[data-i18n="nav_home"]');
+    homeLinks.forEach(link => {
+        link.addEventListener("click", (e) => {
+            if (!window.location.pathname.includes("index.html") && window.location.pathname !== "/" && window.location.pathname !== "") {
+                window.location.href = "index.html";
+            } else {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        });
+    });
 });
 
 // Render products dynamically on frontpage
@@ -1005,376 +915,3 @@ function processCheckout() {
     if (cart.length === 0) return;
     window.location.href = "checkout.html";
 }
-
-function checkAdminAuth() {
-    const isAuth = sessionStorage.getItem("admin_authenticated") === "true";
-    const adminContainer = document.querySelector(".admin-container");
-    if (!adminContainer) return isAuth;
-
-    let loginOverlay = document.getElementById("admin-login-overlay");
-
-    if (!isAuth) {
-        adminContainer.style.display = "none";
-
-        if (!loginOverlay) {
-            loginOverlay = document.createElement("div");
-            loginOverlay.className = "login-overlay";
-            loginOverlay.id = "admin-login-overlay";
-            loginOverlay.innerHTML = `
-                <div class="login-card">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" class="login-logo" style="display: block; margin: 0 auto 20px; height: 60px;">
-                        <g transform="translate(250, 65)">
-                            <circle cx="-16" cy="0" r="26" fill="none" stroke="var(--primary-color)" stroke-width="4.5"/>
-                            <circle cx="16" cy="0" r="26" fill="none" stroke="var(--text-main)" stroke-width="4.5"/>
-                            <path d="M -2,-17 A 26 26 0 0 1 16,-26" fill="none" stroke="var(--primary-color)" stroke-width="4.5" stroke-linecap="round"/>
-                            <path d="M 2,17 A 26 26 0 0 1 -16,26" fill="none" stroke="var(--primary-color)" stroke-width="4.5" stroke-linecap="round"/>
-                        </g>
-                        <text x="250" y="140" font-family="var(--font-heading)" font-size="36" font-weight="bold" fill="var(--text-main)" text-anchor="middle" letter-spacing="9">LINORA</text>
-                    </svg>
-                    <h2>لوحة التحكم</h2>
-                    <p>يرجى تسجيل الدخول للمتابعة</p>
-                    <div class="login-error-msg" id="login-error">اسم المستخدم أو كلمة المرور غير صحيحة!</div>
-                    <form id="admin-login-form">
-                        <div class="form-group">
-                            <label>اسم المستخدم:</label>
-                            <input type="text" id="login-username" class="form-control" placeholder="اسم المستخدم" required>
-                        </div>
-                        <div class="form-group">
-                            <label>كلمة المرور:</label>
-                            <input type="password" id="login-password" class="form-control" placeholder="كلمة المرور" required>
-                        </div>
-                        <button type="submit" class="btn-primary" style="margin-top: 10px;">دخول</button>
-                    </form>
-                </div>
-            `;
-            document.body.appendChild(loginOverlay);
-
-            document.getElementById("admin-login-form").addEventListener("submit", (e) => {
-                e.preventDefault();
-                const user = document.getElementById("login-username").value;
-                const pass = document.getElementById("login-password").value;
-
-                if (user === "MeshBoo" && pass === "123DodeCool") {
-                    sessionStorage.setItem("admin_authenticated", "true");
-                    loginOverlay.remove();
-                    adminContainer.style.display = "";
-                    setTheme(localStorage.getItem("theme") || "light");
-                    setLanguage(localStorage.getItem("lang") || "ar");
-                    initAdminDashboard();
-                } else {
-                    document.getElementById("login-error").style.display = "block";
-                }
-            });
-        }
-    } else {
-        if (loginOverlay) loginOverlay.remove();
-        adminContainer.style.display = "";
-    }
-    return isAuth;
-}
-
-window.loadCustomCategoryNames = function () {
-    const customTrans = JSON.parse(localStorage.getItem("custom_translations")) || {};
-    const categories = {
-        rings: "cat-name-rings",
-        bracelets: "cat-name-bracelets",
-        earrings: "cat-name-earrings",
-        necklaces: "cat-name-necklaces",
-        sets: "cat-name-sets",
-        bags: "cat-name-bags",
-        wallets: "cat-name-wallets",
-        main_accessories: "cat-name-main-accessories",
-        main_bags: "cat-name-main-bags"
-    };
-
-    for (const [key, id] of Object.entries(categories)) {
-        const input = document.getElementById(id);
-        if (input) {
-            if (key === "bags") {
-                input.value = customTrans["category_bags_standard"] || "";
-            } else if (key === "wallets") {
-                input.value = customTrans["category_bags_wallet"] || "";
-            } else if (key === "main_accessories") {
-                input.value = customTrans["nav_accessories"] || "";
-            } else if (key === "main_bags") {
-                input.value = customTrans["nav_bags"] || "";
-            } else {
-                input.value = customTrans[`category_${key}`] || "";
-            }
-        }
-    }
-};
-
-window.saveCustomCategoryNames = function (event) {
-    if (event) event.preventDefault();
-    const customTrans = JSON.parse(localStorage.getItem("custom_translations")) || {};
-    const categories = {
-        rings: "cat-name-rings",
-        bracelets: "cat-name-bracelets",
-        earrings: "cat-name-earrings",
-        necklaces: "cat-name-necklaces",
-        sets: "cat-name-sets",
-        bags: "cat-name-bags",
-        wallets: "cat-name-wallets",
-        main_accessories: "cat-name-main-accessories",
-        main_bags: "cat-name-main-bags"
-    };
-
-    for (const [key, id] of Object.entries(categories)) {
-        const input = document.getElementById(id);
-        if (input) {
-            const val = input.value.trim();
-            if (val) {
-                if (key === "bags") {
-                    customTrans["category_bags_standard"] = val;
-                    customTrans["filter_bags_standard"] = val;
-                } else if (key === "wallets") {
-                    customTrans["category_bags_wallet"] = val;
-                    customTrans["filter_bags_wallet"] = val;
-                } else if (key === "main_accessories") {
-                    customTrans["nav_accessories"] = val;
-                    customTrans["tab_accessories"] = val;
-                    customTrans["filter_accessories_all"] = `كل ${val}`;
-                } else if (key === "main_bags") {
-                    customTrans["nav_bags"] = val;
-                    customTrans["tab_bags"] = val;
-                    customTrans["filter_bags_all"] = `كل ${val}`;
-                } else {
-                    customTrans[`category_${key}`] = val;
-                    customTrans[`filter_${key}`] = val;
-                }
-            } else {
-                if (key === "bags") {
-                    delete customTrans["category_bags_standard"];
-                    delete customTrans["filter_bags_standard"];
-                } else if (key === "wallets") {
-                    delete customTrans["category_bags_wallet"];
-                    delete customTrans["filter_bags_wallet"];
-                } else if (key === "main_accessories") {
-                    delete customTrans["nav_accessories"];
-                    delete customTrans["tab_accessories"];
-                    delete customTrans["filter_accessories_all"];
-                } else if (key === "main_bags") {
-                    delete customTrans["nav_bags"];
-                    delete customTrans["tab_bags"];
-                    delete customTrans["filter_bags_all"];
-                } else {
-                    delete customTrans[`category_${key}`];
-                    delete customTrans[`filter_${key}`];
-                }
-            }
-        }
-    }
-
-    localStorage.setItem("custom_translations", JSON.stringify(customTrans));
-    alert(currentLanguage === "ar" ? "تم حفظ أسماء الأقسام بنجاح!" : "Category names saved successfully!");
-    location.reload();
-};
-
-function initAdminDashboard() {
-    if (!checkAdminAuth()) return;
-
-    renderAdminOrders();
-    renderAdminProducts();
-
-    setTheme(localStorage.getItem("theme") || "light");
-    setLanguage(localStorage.getItem("lang") || "ar");
-
-    loadCustomCategoryNames();
-
-    const catsForm = document.getElementById("admin-cats-form");
-    if (catsForm) {
-        catsForm.addEventListener("submit", saveCustomCategoryNames);
-    }
-
-    const waInput = document.getElementById("admin-wa-number");
-    if (waInput) {
-        waInput.value = getWhatsappNumber();
-    }
-
-    const waForm = document.getElementById("admin-wa-form");
-    if (waForm) {
-        waForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const newNum = waInput.value.replace(/[^0-9]/g, "");
-            saveWhatsappNumber(newNum);
-            alert(getTranslation("admin_saved_wa"));
-        });
-    }
-
-    const prodCategorySelect = document.getElementById("prod-category");
-    const prodSubcategoryWrapper = document.getElementById("prod-subcategory-wrapper");
-    const prodSubcategorySelect = document.getElementById("prod-subcategory");
-
-    if (prodCategorySelect && prodSubcategorySelect && prodSubcategoryWrapper) {
-        const updateSubcategoryDropdown = () => {
-            const cat = prodCategorySelect.value;
-            const subcats = SUBCATEGORIES[cat];
-            if (subcats && subcats.length > 0) {
-                prodSubcategorySelect.innerHTML = "";
-                subcats.forEach(sub => {
-                    const opt = document.createElement("option");
-                    opt.value = sub.value;
-                    opt.textContent = currentLanguage === "ar" ? sub.ar : sub.en;
-                    prodSubcategorySelect.appendChild(opt);
-                });
-                prodSubcategoryWrapper.style.display = "block";
-                prodSubcategorySelect.required = true;
-            } else {
-                prodSubcategorySelect.innerHTML = "";
-                prodSubcategoryWrapper.style.display = "none";
-                prodSubcategorySelect.required = false;
-            }
-        };
-
-        prodCategorySelect.addEventListener("change", updateSubcategoryDropdown);
-        updateSubcategoryDropdown();
-    }
-
-    const productForm = document.getElementById("admin-product-form");
-    if (productForm) {
-        productForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-
-            const title = document.getElementById("prod-title").value;
-            const price = parseFloat(document.getElementById("prod-price").value);
-            const stock = parseInt(document.getElementById("prod-stock").value) || 0;
-            const category = document.getElementById("prod-category").value;
-            const subcategory = document.getElementById("prod-subcategory").value || "";
-            const badge = document.getElementById("prod-badge").value;
-            let image = document.getElementById("prod-image").value;
-            const hoverImageInput = document.getElementById("prod-hover-image");
-            let hoverImage = hoverImageInput ? hoverImageInput.value : "";
-
-            if (!image) {
-                image = `assets/${category === 'bags' ? 'bag' : category === 'rings' ? 'ring' : category === 'earrings' ? 'earrings' : 'necklace'}.png`;
-            }
-            if (!hoverImage) {
-                hoverImage = image;
-            }
-
-            const productsList = getProducts();
-            const newProduct = {
-                id: Date.now(),
-                title: title,
-                price: price,
-                stock: stock,
-                category: category,
-                subcategory: subcategory,
-                badge: badge,
-                image: image,
-                hoverImage: hoverImage
-            };
-
-            productsList.push(newProduct);
-            saveProducts(productsList);
-
-            alert(getTranslation("admin_added_prod"));
-            productForm.reset();
-            if (updateSubcategoryDropdown) {
-                updateSubcategoryDropdown();
-            }
-            renderAdminProducts();
-        });
-    }
-
-    const logoutBtn = document.getElementById("admin-logout-btn");
-    if (logoutBtn) {
-        logoutBtn.addEventListener("click", () => {
-            sessionStorage.removeItem("admin_authenticated");
-            location.reload();
-        });
-    }
-}
-
-function renderAdminOrders() {
-    const ordersTableBody = document.getElementById("admin-orders-table");
-    if (!ordersTableBody) return;
-
-    ordersTableBody.innerHTML = "";
-    const orders = getOrders();
-
-    if (orders.length === 0) {
-        ordersTableBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">${getTranslation("admin_no_orders")}</td></tr>`;
-        return;
-    }
-
-    orders.forEach(order => {
-        const row = document.createElement("tr");
-        let itemsHtml = order.items.map(item => `${item.title} (${item.quantity}×)`).join("<br>");
-
-        row.innerHTML = `
-            <td><strong>${order.customerName}</strong><br><small>${order.customerPhone}</small></td>
-            <td><small>${order.customerAddress}</small></td>
-            <td style="font-size: 13px;">${itemsHtml}</td>
-            <td><strong>${order.total} ${getTranslation("cart_currency")}</strong></td>
-            <td>
-                <span class="badge-status badge-pending">${order.status}</span>
-                <button class="btn-danger" style="padding: 2px 8px; font-size: 11px; margin-right: 10px;" onclick="deleteOrder(${order.id})">${getTranslation("admin_delete")}</button>
-            </td>
-        `;
-        ordersTableBody.appendChild(row);
-    });
-}
-
-window.deleteOrder = function (orderId) {
-    if (!confirm(getTranslation("admin_delete_order_confirm"))) return;
-    let orders = getOrders();
-    orders = orders.filter(o => o.id !== orderId);
-    saveOrders(orders);
-    renderAdminOrders();
-};
-
-function renderAdminProducts() {
-    const productsListContainer = document.getElementById("admin-products-list");
-    if (!productsListContainer) return;
-
-    productsListContainer.innerHTML = "";
-    const productsList = getProducts();
-
-    productsList.forEach(product => {
-        const item = document.createElement("div");
-        item.className = "admin-product-item";
-        const currentStock = product.stock !== undefined ? product.stock : 10;
-
-        item.innerHTML = `
-            <img src="${product.image}" alt="${product.title}" onerror="this.src='https://placehold.co/50x50?text=product'">
-            <div class="admin-product-item-info">
-                <input type="text" value="${product.title}" style="width: 100%; font-weight: bold; margin-bottom: 5px; padding: 2px 5px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-main); font-size: 13px;" onchange="updateProductInline(${product.id}, 'title', this.value)">
-                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 5px;">
-                    <span style="font-size: 12px; color: var(--text-muted);">${getTranslation("admin_edit_price")}:</span>
-                    <input type="number" value="${product.price}" style="width: 70px; padding: 2px 5px; font-size: 12px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-main);" onchange="updateProductInline(${product.id}, 'price', this.value)">
-                    
-                    <span style="font-size: 12px; color: var(--text-muted); margin-left: 5px;">${getTranslation("admin_edit_stock")}:</span>
-                    <input type="number" value="${currentStock}" style="width: 60px; padding: 2px 5px; font-size: 12px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-main);" onchange="updateProductInline(${product.id}, 'stock', this.value)">
-                </div>
-                <small>${getCategoryArabicName(product.category)}${product.subcategory ? ` > ${getTranslation('subcategory_' + product.subcategory)}` : ''}</small>
-            </div>
-            <button class="btn-danger" style="padding: 4px 8px; font-size: 12px;" onclick="deleteProduct(${product.id})">${getTranslation("admin_delete")}</button>
-        `;
-        productsListContainer.appendChild(item);
-    });
-};
-
-window.updateProductInline = function (productId, field, value) {
-    let productsList = getProducts();
-    const product = productsList.find(p => p.id === productId);
-    if (product) {
-        if (field === 'title') {
-            product.title = value.trim() || product.title;
-        } else if (field === 'price') {
-            product.price = parseFloat(value) || 0;
-        } else if (field === 'stock') {
-            product.stock = parseInt(value) || 0;
-        }
-        saveProducts(productsList);
-    }
-};
-
-window.deleteProduct = function (productId) {
-    if (!confirm(getTranslation("admin_delete_product_confirm"))) return;
-    let productsList = getProducts();
-    productsList = productsList.filter(p => p.id !== productId);
-    saveProducts(productsList);
-    renderAdminProducts();
-};
