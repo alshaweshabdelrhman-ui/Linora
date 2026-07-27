@@ -1,46 +1,58 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Linora | لِينُـورا - للأكسسوارات النسائية والحقائب الفاخرة</title>
-    <meta name="description" content="تسوقي أحدث صيحات الموضة من الخواتم، الحلقان، السلاسل الذهبية، والحقائب الفاخرة بجودة عالية وأسعار مميزة من Linora | لِينُـورا.">
+    <meta name="description"
+        content="تسوقي أحدث صيحات الموضة من الخواتم، الحلقان، السلاسل الذهبية، والحقائب الفاخرة بجودة عالية وأسعار مميزة من Linora | لِينُـورا.">
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- Header & Navigation -->
     <header>
         <div class="nav-container">
             <!-- Brand Logo -->
-            <a href="#" class="logo" id="store-logo" style="display: inline-block; height: 50px; text-decoration: none;">
+            <a href="#" class="logo" id="store-logo"
+                style="display: inline-block; height: 50px; text-decoration: none;">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" style="height: 100%; width: auto;">
                     <!-- أيقونة اللوجو: حلقتين متشابكتين بأناقة -->
                     <g transform="translate(250, 65)">
                         <!-- الحلقة اليسرى - الذهبي الدافئ -->
-                        <circle cx="-16" cy="0" r="26" fill="none" stroke="var(--primary-color)" stroke-width="4.5"/>
+                        <circle cx="-16" cy="0" r="26" fill="none" stroke="var(--primary-color)" stroke-width="4.5" />
                         <!-- الحلقة اليمنى - البني الداكن -->
-                        <circle cx="16" cy="0" r="26" fill="none" stroke="var(--text-main)" stroke-width="4.5"/>
+                        <circle cx="16" cy="0" r="26" fill="none" stroke="var(--text-main)" stroke-width="4.5" />
                         <!-- تأثير التشابك بين الحلقتين -->
-                        <path d="M -2,-17 A 26 26 0 0 1 16,-26" fill="none" stroke="var(--primary-color)" stroke-width="4.5" stroke-linecap="round"/>
-                        <path d="M 2,17 A 26 26 0 0 1 -16,26" fill="none" stroke="var(--primary-color)" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M -2,-17 A 26 26 0 0 1 16,-26" fill="none" stroke="var(--primary-color)"
+                            stroke-width="4.5" stroke-linecap="round" />
+                        <path d="M 2,17 A 26 26 0 0 1 -16,26" fill="none" stroke="var(--primary-color)"
+                            stroke-width="4.5" stroke-linecap="round" />
                         <!-- نقطة جمالية علوية ترمز لأناقة البراند -->
-                        <circle cx="0" cy="-35" r="4" fill="var(--primary-color)"/>
+                        <circle cx="0" cy="-35" r="4" fill="var(--primary-color)" />
                     </g>
                     <!-- اسم البراند LINORA -->
-                    <text x="250" y="140" font-family="var(--font-heading)" font-size="36" font-weight="bold" fill="var(--text-main)" text-anchor="middle" letter-spacing="9">LINORA</text>
+                    <text x="250" y="140" font-family="var(--font-heading)" font-size="36" font-weight="bold"
+                        fill="var(--text-main)" text-anchor="middle" letter-spacing="9">LINORA</text>
                     <!-- التاج لاين (المنتجات) -->
-                    <text x="250" y="165" font-family="var(--font-sans)" font-size="11" font-weight="bold" fill="var(--primary-color)" text-anchor="middle" letter-spacing="5">BAGS &amp; ACCESSORIES</text>
+                    <text x="250" y="165" font-family="var(--font-sans)" font-size="11" font-weight="bold"
+                        fill="var(--primary-color)" text-anchor="middle" letter-spacing="5">BAGS &amp;
+                        ACCESSORIES</text>
                 </svg>
             </a>
-            
+
             <!-- Category Shortcuts -->
             <ul class="nav-links">
-                <li><a href="#" onclick="filterByGroup('all'); window.scrollTo({top: 0, behavior: 'smooth'}); return false;" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="#"
+                        onclick="filterByGroup('all'); window.scrollTo({top: 0, behavior: 'smooth'}); return false;"
+                        data-i18n="nav_home">الرئيسية</a></li>
                 <li class="nav-dropdown">
-                    <a href="accessories.html" class="dropdown-trigger"><span data-i18n="nav_accessories">اكسسوارات</span> ▾</a>
+                    <a href="accessories.html" class="dropdown-trigger"><span
+                            data-i18n="nav_accessories">اكسسوارات</span> ▾</a>
                     <ul class="dropdown-menu">
                         <li><a href="accessories.html?filter=rings" data-i18n="filter_rings">خواتم</a></li>
                         <li><a href="accessories.html?filter=bracelets" data-i18n="filter_bracelets">أساور</a></li>
@@ -72,14 +84,15 @@
 
     <!-- Main Content -->
     <main>
-        
+
         <!-- Hero Banner Section -->
         <section class="hero">
             <div class="hero-container">
                 <div class="hero-content">
                     <span class="hero-subtitle" data-i18n="hero_subtitle">تشكيلة صيف 2026</span>
                     <h1 class="hero-title" data-i18n="hero_title">تألقي بجمال يخطُف الأنظار</h1>
-                    <p class="hero-desc" data-i18n="hero_desc">اكتشفي مجموعتنا الفاخرة من الإكسسوارات المصنوعة يدوياً والحقائب المصممة خصيصاً لتناسب ذوقك الرفيع.</p>
+                    <p class="hero-desc" data-i18n="hero_desc">اكتشفي مجموعتنا الفاخرة من الإكسسوارات المصنوعة يدوياً
+                        والحقائب المصممة خصيصاً لتناسب ذوقك الرفيع.</p>
                     <a href="#category-section" class="hero-btn" data-i18n="hero_btn">تسوقي الآن</a>
                 </div>
                 <div class="hero-image-container">
@@ -110,14 +123,15 @@
     <div class="cart-drawer" id="cart-drawer">
         <div class="cart-header">
             <h3 data-i18n="cart_title">سلة التسوق</h3>
-            <button class="close-cart-btn" id="close-cart-btn" aria-label="إغلاق السلة"><i class="fa-solid fa-xmark"></i></button>
+            <button class="close-cart-btn" id="close-cart-btn" aria-label="إغلاق السلة"><i
+                    class="fa-solid fa-xmark"></i></button>
         </div>
-        
+
         <!-- Cart Items List -->
         <div class="cart-items-container" id="cart-items">
             <!-- Items added to cart will appear here -->
         </div>
-        
+
         <!-- Cart Drawer Footer (Total and WhatsApp Checkout) -->
         <div class="cart-footer">
             <div class="cart-total-row">
@@ -136,12 +150,15 @@
         <div class="footer-container">
             <div class="footer-about">
                 <h3>Linora | لِينُـورا</h3>
-                <p data-i18n="footer_about_desc">وجهتك الأولى للأناقة والجمال. نوفر لك أرقى تشكيلات الإكسسوارات النسائية والحقائب الفاخرة المنتقاة بعناية فائقة لتضفي لمسة ساحرة على إطلالتك اليومية وفي مناسباتك السعيدة.</p>
+                <p data-i18n="footer_about_desc">وجهتك الأولى للأناقة والجمال. نوفر لك أرقى تشكيلات الإكسسوارات النسائية
+                    والحقائب الفاخرة المنتقاة بعناية فائقة لتضفي لمسة ساحرة على إطلالتك اليومية وفي مناسباتك السعيدة.
+                </p>
             </div>
             <div class="footer-links">
                 <h3 data-i18n="footer_links_title">روابط سريعة</h3>
                 <ul>
-                    <li><a href="#products-section" onclick="filterByGroup('all')" data-i18n="footer_link_home">الرئيسية</a></li>
+                    <li><a href="#products-section" onclick="filterByGroup('all')"
+                            data-i18n="footer_link_home">الرئيسية</a></li>
                     <li><a href="#category-section" data-i18n="footer_link_cats">أقسام المتجر</a></li>
                 </ul>
             </div>
@@ -181,6 +198,9 @@
     </footer>
 
     <!-- App Script -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script src="app.js"></script>
 </body>
+
 </html>
