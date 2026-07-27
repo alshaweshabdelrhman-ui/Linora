@@ -143,7 +143,7 @@ db.ref("products").on("value", (snapshot) => {
         localStorage.setItem("products", JSON.stringify(cloudProducts));
     }
 
-    // تحديث شاشة العميل فوراً لو موجودة
+    // تحديث شاشة العميل فوراً وعرض الكل
     if (typeof renderProducts === "function" && document.getElementById("products-grid")) {
         renderProducts("all");
     }
@@ -224,6 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
+
 // ==========================================================================
 // 2. Shopping Cart Logic (برمجة سلة المشتريات)
 // ==========================================================================
@@ -594,8 +595,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-
-
     // Only run storefront logic if storefront elements exist
     if (productsGrid || cartDrawer) {
         setupStorefrontEventListeners();
@@ -720,7 +719,6 @@ function getCategoryArabicName(category) {
 }
 
 window.filterByGroup = function (group) {
-    // 1. Update Group Tabs UI
     const groupTabs = document.querySelectorAll(".group-tab");
     groupTabs.forEach(tab => {
         if (tab.getAttribute("data-group") === group) {
@@ -730,7 +728,6 @@ window.filterByGroup = function (group) {
         }
     });
 
-    // 2. Toggle Subcategory Buttons Visibility
     const filterBtns = document.querySelectorAll(".filter-btn");
     filterBtns.forEach(btn => {
         const btnGroup = btn.getAttribute("data-group");
@@ -741,7 +738,6 @@ window.filterByGroup = function (group) {
         }
     });
 
-    // 3. Activate the first subcategory button of the selected group
     let defaultFilter = "all";
     if (group === "accessories") defaultFilter = "accessories_all";
     if (group === "bags") defaultFilter = "bags_all";
@@ -750,7 +746,6 @@ window.filterByGroup = function (group) {
 };
 
 window.filterProductsByCategory = function (category) {
-    // Update Sub-Categories Buttons UI
     const filterBtns = document.querySelectorAll(".filter-btn");
     filterBtns.forEach(btn => {
         if (btn.getAttribute("data-filter") === category) {
@@ -760,10 +755,7 @@ window.filterProductsByCategory = function (category) {
         }
     });
 
-    // Render nested subcategories if this is a parent category
     renderNestedSubfilters(category);
-
-    // Render the products
     renderProducts(category);
 };
 
@@ -771,10 +763,7 @@ function renderNestedSubfilters(parentCategory) {
     const nestedContainer = document.getElementById("nested-filter-container");
     if (!nestedContainer) return;
 
-    // Clear previous subfilters
     nestedContainer.innerHTML = "";
-
-    // Check if there are subcategories for this category
     const subcats = SUBCATEGORIES[parentCategory];
     if (!subcats) {
         nestedContainer.style.display = "none";
@@ -783,7 +772,6 @@ function renderNestedSubfilters(parentCategory) {
 
     nestedContainer.style.display = "flex";
 
-    // Add "All" option for the subcategory
     const allBtn = document.createElement("button");
     allBtn.className = "filter-btn active";
     allBtn.style.padding = "6px 14px";
@@ -795,7 +783,6 @@ function renderNestedSubfilters(parentCategory) {
     allBtn.style.cursor = "pointer";
     allBtn.textContent = currentLanguage === "ar" ? "الكل" : "All";
     allBtn.addEventListener("click", () => {
-        // Mark other nested buttons as inactive
         const btns = nestedContainer.querySelectorAll("button");
         btns.forEach(b => {
             b.classList.remove("active");
@@ -812,7 +799,6 @@ function renderNestedSubfilters(parentCategory) {
     });
     nestedContainer.appendChild(allBtn);
 
-    // Add subcategory buttons
     subcats.forEach(sub => {
         const btn = document.createElement("button");
         btn.className = "filter-btn";
@@ -991,11 +977,6 @@ function processCheckout() {
     window.location.href = "checkout.html";
 }
 
-
-// ==========================================================================
-// 3. Admin Dashboard Logic (لوحة التحكم والإدارة)
-// ==========================================================================
-
 function checkAdminAuth() {
     const isAuth = sessionStorage.getItem("admin_authenticated") === "true";
     const adminContainer = document.querySelector(".admin-container");
@@ -1167,26 +1148,21 @@ function initAdminDashboard() {
     renderAdminOrders();
     renderAdminProducts();
 
-    // Apply dynamic classes for current language
     setTheme(localStorage.getItem("theme") || "light");
     setLanguage(localStorage.getItem("lang") || "ar");
 
-    // Load custom category names
     loadCustomCategoryNames();
 
-    // Category form listener
     const catsForm = document.getElementById("admin-cats-form");
     if (catsForm) {
         catsForm.addEventListener("submit", saveCustomCategoryNames);
     }
 
-    // Load current WhatsApp settings
     const waInput = document.getElementById("admin-wa-number");
     if (waInput) {
         waInput.value = getWhatsappNumber();
     }
 
-    // WhatsApp save button listener
     const waForm = document.getElementById("admin-wa-form");
     if (waForm) {
         waForm.addEventListener("submit", (e) => {
@@ -1197,7 +1173,6 @@ function initAdminDashboard() {
         });
     }
 
-    // Dynamic subcategory dropdown population
     const prodCategorySelect = document.getElementById("prod-category");
     const prodSubcategoryWrapper = document.getElementById("prod-subcategory-wrapper");
     const prodSubcategorySelect = document.getElementById("prod-subcategory");
@@ -1227,7 +1202,6 @@ function initAdminDashboard() {
         updateSubcategoryDropdown();
     }
 
-    // Add product form listener
     const productForm = document.getElementById("admin-product-form");
     if (productForm) {
         productForm.addEventListener("submit", (e) => {
@@ -1275,7 +1249,6 @@ function initAdminDashboard() {
         });
     }
 
-    // Logout button listener
     const logoutBtn = document.getElementById("admin-logout-btn");
     if (logoutBtn) {
         logoutBtn.addEventListener("click", () => {
@@ -1285,7 +1258,6 @@ function initAdminDashboard() {
     }
 }
 
-// Render orders in admin page
 function renderAdminOrders() {
     const ordersTableBody = document.getElementById("admin-orders-table");
     if (!ordersTableBody) return;
@@ -1300,8 +1272,6 @@ function renderAdminOrders() {
 
     orders.forEach(order => {
         const row = document.createElement("tr");
-
-        // Format items list for table cell
         let itemsHtml = order.items.map(item => `${item.title} (${item.quantity}×)`).join("<br>");
 
         row.innerHTML = `
@@ -1318,7 +1288,6 @@ function renderAdminOrders() {
     });
 }
 
-// Delete an order
 window.deleteOrder = function (orderId) {
     if (!confirm(getTranslation("admin_delete_order_confirm"))) return;
     let orders = getOrders();
@@ -1327,7 +1296,6 @@ window.deleteOrder = function (orderId) {
     renderAdminOrders();
 };
 
-// Render products list in admin page sidebar
 function renderAdminProducts() {
     const productsListContainer = document.getElementById("admin-products-list");
     if (!productsListContainer) return;
@@ -1338,7 +1306,6 @@ function renderAdminProducts() {
     productsList.forEach(product => {
         const item = document.createElement("div");
         item.className = "admin-product-item";
-
         const currentStock = product.stock !== undefined ? product.stock : 10;
 
         item.innerHTML = `
@@ -1358,9 +1325,8 @@ function renderAdminProducts() {
         `;
         productsListContainer.appendChild(item);
     });
-}
+};
 
-// Inline edit helper
 window.updateProductInline = function (productId, field, value) {
     let productsList = getProducts();
     const product = productsList.find(p => p.id === productId);
@@ -1376,7 +1342,6 @@ window.updateProductInline = function (productId, field, value) {
     }
 };
 
-// Delete a product
 window.deleteProduct = function (productId) {
     if (!confirm(getTranslation("admin_delete_product_confirm"))) return;
     let productsList = getProducts();
