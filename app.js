@@ -143,7 +143,7 @@ db.ref("products").on("value", (snapshot) => {
         localStorage.setItem("products", JSON.stringify(cloudProducts));
     }
 
-    // تحديث شاشة العميل فوراً وعرض الكل
+    // تحديث شاشة العميل وعرض الكل فوراً
     if (typeof renderProducts === "function" && document.getElementById("products-grid")) {
         renderProducts("all");
     }
@@ -153,6 +153,16 @@ db.ref("products").on("value", (snapshot) => {
         renderAdminProducts();
     }
 });
+// تحديث شاشة العميل فوراً وعرض الكل
+if (typeof renderProducts === "function" && document.getElementById("products-grid")) {
+    renderProducts("all");
+}
+
+// تحديث شاشة الأدمن فوراً لو موجودة
+if (typeof renderAdminProducts === "function" && document.getElementById("admin-products-list")) {
+    renderAdminProducts();
+}
+
 
 // الاستماع اللحظي للطلبات الواردة من العملاء
 db.ref("orders").on("value", (snapshot) => {
@@ -212,6 +222,26 @@ function saveOrders(ordersList) {
 // إضافة ميزة الصعود لأول الصفحة بنعومة عند الضغط على "الرئيسية"
 // ==========================================================================
 document.addEventListener("DOMContentLoaded", () => {
+    // Apply saved language & theme
+    setLanguage(currentLanguage);
+    setTheme(currentTheme);
+
+    const langToggleBtn = document.getElementById("lang-toggle-btn");
+    if (langToggleBtn) {
+        langToggleBtn.addEventListener("click", () => {
+            setLanguage(currentLanguage === "ar" ? "en" : "ar");
+        });
+    }
+
+    if (productsGrid || cartDrawer) {
+        setupStorefrontEventListeners();
+        renderProducts("all");
+    }
+
+    if (document.getElementById("admin-orders-table")) {
+        initAdminDashboard();
+    }
+
     const homeLinks = document.querySelectorAll('[data-i18n="nav_home"]');
     homeLinks.forEach(link => {
         link.addEventListener("click", (e) => {
@@ -224,7 +254,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
-
 // ==========================================================================
 // 2. Shopping Cart Logic (برمجة سلة المشتريات)
 // ==========================================================================
