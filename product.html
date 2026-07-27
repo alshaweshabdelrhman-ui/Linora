@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج | لِينُـورا - Linora</title>
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .zoom-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            background-color: var(--bg-color);
+        }
+        .zoom-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.15s ease-out;
+            cursor: zoom-in;
+            border-radius: 12px;
+        }
+        .zoom-img-wrapper:hover img {
+            transform: scale(1.8);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <!-- Brand Logo -->
+            <a href="index.html" class="logo" id="store-logo" style="display: inline-block; height: 50px; text-decoration: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" style="height: 100%; width: auto;">
+                    <g transform="translate(250, 65)">
+                        <circle cx="-16" cy="0" r="26" fill="none" stroke="var(--primary-color)" stroke-width="4.5"/>
+                        <circle cx="16" cy="0" r="26" fill="none" stroke="var(--text-main)" stroke-width="4.5"/>
+                        <path d="M -2,-17 A 26 26 0 0 1 16,-26" fill="none" stroke="var(--primary-color)" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M 2,17 A 26 26 0 0 1 -16,26" fill="none" stroke="var(--primary-color)" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="0" cy="-35" r="4" fill="var(--primary-color)"/>
+                    </g>
+                    <text x="250" y="140" font-family="var(--font-heading)" font-size="36" font-weight="bold" fill="var(--text-main)" text-anchor="middle" letter-spacing="9">LINORA</text>
+                    <text x="250" y="165" font-family="var(--font-sans)" font-size="11" font-weight="bold" fill="var(--primary-color)" text-anchor="middle" letter-spacing="5">BAGS &amp; ACCESSORIES</text>
+                </svg>
+            </a>
+            
+            <!-- Category Shortcuts -->
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                <li class="nav-dropdown">
+                    <a href="accessories.html" class="dropdown-trigger"><span data-i18n="nav_accessories">اكسسوارات</span> ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="accessories.html?filter=rings" data-i18n="filter_rings">خواتم</a></li>
+                        <li><a href="accessories.html?filter=bracelets" data-i18n="filter_bracelets">أساور</a></li>
+                        <li><a href="accessories.html?filter=earrings" data-i18n="filter_earrings">حلقان</a></li>
+                        <li><a href="accessories.html?filter=necklaces" data-i18n="filter_necklaces">سلاسل</a></li>
+                        <li><a href="accessories.html?filter=sets" data-i18n="filter_sets">أطقم (باكج)</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="bags.html" class="dropdown-trigger"><span data-i18n="nav_bags">حقائب</span> ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="bags.html?filter=bags_standard" data-i18n="filter_bags_standard">حقائب</a></li>
+                        <li><a href="bags.html?filter=bags_wallet" data-i18n="filter_bags_wallet">محفظة</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Top Left: Contact & Cart -->
+            <div class="nav-left">
+                <button class="lang-toggle-btn" id="lang-toggle-btn" aria-label="تغيير اللغة">EN</button>
+                <a href="#footer-section" class="contact-link" data-i18n="nav_contact">تواصل معنا</a>
+                <button class="cart-icon-btn" id="cart-toggle-btn" aria-label="عرض سلة المشتريات">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="product-detail-section">
+        <!-- Back button -->
+        <a href="index.html" class="back-to-store-btn">
+            <i class="fa-solid fa-arrow-right"></i>
+            <span data-i18n="admin_back_store">← العودة للمتجر</span>
+        </a>
+
+        <!-- Detail Grid -->
+        <div class="product-detail-grid">
+            <!-- Gallery (Two Images) -->
+            <div class="product-detail-gallery">
+                <div class="gallery-image-card">
+                    <div class="zoom-img-wrapper">
+                        <img id="detail-img-main" src="" alt="صورة المنتج الأساسية">
+                    </div>
+                    <span class="gallery-image-label" id="label-product">صورة المنتج</span>
+                </div>
+                <div class="gallery-image-card" id="detail-img-model-wrapper">
+                    <div class="zoom-img-wrapper">
+                        <img id="detail-img-model" src="" alt="صورة المنتج على العميل">
+                    </div>
+                    <span class="gallery-image-label" id="label-model">على الموديل</span>
+                </div>
+            </div>
+
+            <!-- Info -->
+            <div class="product-detail-info">
+                <span class="detail-badge" id="detail-badge" style="display: none;"></span>
+                <h1 class="detail-title" id="detail-title"></h1>
+                <div class="detail-category" id="detail-category"></div>
+                <div class="detail-price" id="detail-price"></div>
+                <div class="detail-stock" id="detail-stock"></div>
+                
+                <button class="detail-btn" id="detail-add-btn">
+                    <span data-i18n="add_to_cart">إضافة للسلة</span>
+                    <i class="fa-solid fa-cart-plus"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Slide-out Shopping Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3 data-i18n="cart_title">سلة التسوق</h3>
+            <button class="close-cart-btn" id="close-cart-btn" aria-label="إغلاق السلة"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <!-- Cart Items List -->
+        <div class="cart-items-container" id="cart-items">
+            <!-- Items added to cart will appear here -->
+        </div>
+        
+        <!-- Cart Drawer Footer (Total and WhatsApp Checkout) -->
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span data-i18n="cart_total_label">الإجمالي:</span>
+                <span id="cart-total">0 جنيه</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">
+                <span data-i18n="cart_checkout">تأكيد الطلب</span>
+                <i class="fa-solid fa-circle-check"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer id="footer-section">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Linora | لِينُـورا</h3>
+                <p data-i18n="footer_about_desc">وجهتك الأولى للأناقة والجمال. نوفر لك أرقى تشكيلات الإكسسوارات النسائية والحقائب الفاخرة المنتقاة بعناية فائقة لتضفي لمسة ساحرة على إطلالتك اليومية وفي مناسباتك السعيدة.</p>
+            </div>
+            <div class="footer-links">
+                <h3 data-i18n="footer_links_title">روابط سريعة</h3>
+                <ul>
+                    <li><a href="index.html" data-i18n="footer_link_home">الرئيسية</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3 data-i18n="footer_contact_title">تواصل معنا</h3>
+                <ul class="footer-social-links">
+                    <li>
+                        <a href="https://wa.me/201000000000" target="_blank" class="social-btn wa-btn">
+                            <i class="fa-brands fa-whatsapp social-icon-svg" style="font-size: 20px;"></i>
+                            <span data-i18n="social_wa">واتساب</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" class="social-btn ig-btn">
+                            <i class="fa-brands fa-instagram social-icon-svg" style="font-size: 20px;"></i>
+                            <span data-i18n="social_ig">إنستجرام</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" class="social-btn fb-btn">
+                            <i class="fa-brands fa-facebook-f social-icon-svg" style="font-size: 20px;"></i>
+                            <span data-i18n="social_fb">فيسبوك</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank" class="social-btn tt-btn">
+                            <i class="fa-brands fa-tiktok social-icon-svg" style="font-size: 20px;"></i>
+                            <span data-i18n="social_tt">تيك توك</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">&copy; 2026 Linora | لِينُـورا للأكسسوارات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Get product ID from query parameter
+            const params = new URLSearchParams(window.location.search);
+            const productId = parseInt(params.get("id"));
+
+            if (!productId) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            // Retrieve products using app.js function or localStorage
+            const productsList = JSON.parse(localStorage.getItem("products")) || [];
+            const product = productsList.find(p => p.id === productId);
+
+            if (!product) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            // Render Product details
+            // Title
+            const titleEl = document.getElementById("detail-title");
+            let displayTitle = product.title;
+            if (currentLanguage === "en") {
+                if (product.title === "خاتم ملكي ذهبي مرصع بالكريستال") displayTitle = "Royal Golden Crystal Ring";
+                else if (product.title === "اسوارة كارتييه ذهبية أنيقة" || product.title === "غويشة كارتييه ذهبية أنيقة") displayTitle = "Elegant Cartier Gold Bracelet";
+                else if (product.title === "حلق لؤلؤي أنيق بلمسة ورقية") displayTitle = "Elegant Pearl Earrings";
+                else if (product.title === "سلسلة ناعمة مطلية بالذهب مع دلاية قلب زمردي") displayTitle = "Gold Plated Necklace with Emerald Heart";
+                else if (product.title === "طقم كلاسيك فاخر (سلسلة + حلق + خاتم)") displayTitle = "Luxury Classic Set (Necklace + Earrings + Ring)";
+                else if (product.title === "حقيبة كتف نسائية من الجلد الفاخر البيج") displayTitle = "Beige Luxury Leather Shoulder Bag";
+                else if (product.title === "محفظة جلدية أنيقة للنقود والبطاقات") displayTitle = "Elegant Leather Wallet";
+            }
+            titleEl.textContent = displayTitle;
+
+            // Images
+            const mainImg = document.getElementById("detail-img-main");
+            const modelImg = document.getElementById("detail-img-model");
+            const modelWrapper = document.getElementById("detail-img-model-wrapper");
+
+            mainImg.src = product.image;
+            mainImg.onerror = () => mainImg.src = 'https://placehold.co/400x400?text=product';
+
+            if (product.hoverImage && product.hoverImage !== product.image) {
+                modelImg.src = product.hoverImage;
+                modelImg.onerror = () => modelWrapper.style.display = 'none';
+            } else {
+                modelWrapper.style.display = "none";
+                // Adjust layout to 1 column if there's only one image
+                document.querySelector(".product-detail-gallery").style.gridTemplateColumns = "1fr";
+            }
+
+            // Translations for Labels
+            const labelProduct = document.getElementById("label-product");
+            const labelModel = document.getElementById("label-model");
+            if (currentLanguage === "en") {
+                labelProduct.textContent = "Product Image";
+                labelModel.textContent = "On Client/Model";
+                document.getElementById("label-product").textContent = "Product Image";
+                document.getElementById("label-model").textContent = "On Model";
+            }
+
+            // Badge
+            const badgeEl = document.getElementById("detail-badge");
+            if (product.badge) {
+                badgeEl.textContent = product.badge;
+                badgeEl.style.display = "inline-block";
+            }
+
+            // Category
+            const categoryEl = document.getElementById("detail-category");
+            const categoryKey = `category_${product.category}`;
+            categoryEl.textContent = getTranslation(categoryKey);
+
+            // Price
+            const priceEl = document.getElementById("detail-price");
+            priceEl.innerHTML = `${product.price} <span>${getTranslation("cart_currency")}</span>`;
+
+            // Stock
+            const stockEl = document.getElementById("detail-stock");
+            const stockCount = product.stock !== undefined ? product.stock : 10;
+            const isOutOfStock = stockCount <= 0;
+            
+            if (isOutOfStock) {
+                stockEl.innerHTML = `<span style="color: #ef4444; font-weight: bold;">${getTranslation("out_of_stock")}</span>`;
+            } else {
+                stockEl.innerHTML = `<span style="color: var(--text-muted);">${getTranslation("stock_label")} ${stockCount}</span>`;
+            }
+
+            // Add Button behavior
+            const addBtn = document.getElementById("detail-add-btn");
+            if (isOutOfStock) {
+                addBtn.disabled = true;
+                addBtn.querySelector("span").textContent = getTranslation("out_of_stock");
+            }
+
+            addBtn.addEventListener("click", () => {
+                addToCart(product.id);
+            });
+            
+            // Image Hover Zoom effect & Lightbox
+            document.querySelectorAll('.zoom-img-wrapper').forEach(wrapper => {
+                const img = wrapper.querySelector('img');
+                wrapper.addEventListener('mousemove', e => {
+                    const rect = wrapper.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    img.style.transformOrigin = `${x}% ${y}%`;
+                });
+                wrapper.addEventListener('mouseleave', () => {
+                    img.style.transformOrigin = 'center center';
+                });
+                
+                // Click to expand image
+                img.addEventListener('click', () => {
+                    openLightbox(img.src);
+                });
+            });
+        });
+
+        // Lightbox Functions
+        function openLightbox(src) {
+            const modal = document.getElementById("lightbox-modal");
+            const modalImg = document.getElementById("lightbox-img");
+            modalImg.src = src;
+            modal.style.display = "flex";
+        }
+        
+        function closeLightbox() {
+            const modal = document.getElementById("lightbox-modal");
+            modal.style.display = "none";
+        }
+    </script>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" style="display: none; position: fixed; z-index: 10000; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.9); align-items: center; justify-content: center; cursor: zoom-out;" onclick="closeLightbox()">
+        <span style="position: absolute; top: 25px; left: 25px; color: #fff; font-size: 35px; font-weight: 300; cursor: pointer; transition: 0.2s;" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" src="" alt="معاينة الصورة" style="max-width: 90%; max-height: 80%; border-radius: 12px; box-shadow: var(--shadow-medium); object-fit: contain; cursor: default;" onclick="event.stopPropagation()">
+    </div>
+</body>
+</html>

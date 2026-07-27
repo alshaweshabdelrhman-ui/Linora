@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linora | لِينُـورا - قسم الحقائب الفاخرة</title>
+    <meta name="description" content="تسوقي أحدث صيحات الموضة من الخواتم، الحلقان، السلاسل الذهبية، والحقائب الفاخرة بجودة عالية وأسعار مميزة من Linora | لِينُـورا.">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <!-- Brand Logo -->
+            <a href="index.html" class="logo" id="store-logo" style="display: inline-block; height: 50px; text-decoration: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" style="height: 100%; width: auto;">
+                    <g transform="translate(250, 65)">
+                        <circle cx="-16" cy="0" r="26" fill="none" stroke="var(--primary-color)" stroke-width="4.5"/>
+                        <circle cx="16" cy="0" r="26" fill="none" stroke="var(--text-main)" stroke-width="4.5"/>
+                        <path d="M -2,-17 A 26 26 0 0 1 16,-26" fill="none" stroke="var(--primary-color)" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M 2,17 A 26 26 0 0 1 -16,26" fill="none" stroke="var(--primary-color)" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="0" cy="-35" r="4" fill="var(--primary-color)"/>
+                    </g>
+                    <text x="250" y="140" font-family="var(--font-heading)" font-size="36" font-weight="bold" fill="var(--text-main)" text-anchor="middle" letter-spacing="9">LINORA</text>
+                    <text x="250" y="165" font-family="var(--font-sans)" font-size="11" font-weight="bold" fill="var(--primary-color)" text-anchor="middle" letter-spacing="5">BAGS &amp; ACCESSORIES</text>
+                </svg>
+            </a>
+            
+            <!-- Category Shortcuts -->
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                <li class="nav-dropdown">
+                    <a href="accessories.html" class="dropdown-trigger"><span data-i18n="nav_accessories">اكسسوارات</span> ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="accessories.html?filter=rings" data-i18n="filter_rings">خواتم</a></li>
+                        <li><a href="accessories.html?filter=bracelets" data-i18n="filter_bracelets">أساور</a></li>
+                        <li><a href="accessories.html?filter=earrings" data-i18n="filter_earrings">حلقان</a></li>
+                        <li><a href="accessories.html?filter=necklaces" data-i18n="filter_necklaces">سلاسل</a></li>
+                        <li><a href="accessories.html?filter=sets" data-i18n="filter_sets">أطقم (باكج)</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="bags.html" class="dropdown-trigger"><span data-i18n="nav_bags">حقائب</span> ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="bags.html?filter=bags_standard" data-i18n="filter_bags_standard">حقائب</a></li>
+                        <li><a href="bags.html?filter=bags_wallet" data-i18n="filter_bags_wallet">محفظة</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Top Left: Contact & Cart -->
+            <div class="nav-left">
+                <button class="lang-toggle-btn" id="lang-toggle-btn" aria-label="تغيير اللغة">EN</button>
+                <a href="#footer-section" class="contact-link" data-i18n="nav_contact">تواصل معنا</a>
+                <button class="cart-icon-btn" id="cart-toggle-btn" aria-label="عرض سلة المشتريات">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Product Categories Filtering Section -->
+        <section class="category-section" id="category-section" style="padding-top: 20px;">
+            
+            <!-- Main Group Tabs (Hidden on this page since it is bags only) -->
+            <div class="group-tabs" style="display: none;">
+                <button class="group-tab" data-group="all" onclick="filterByGroup('all')" data-i18n="tab_all">كل الأقسام</button>
+                <button class="group-tab" data-group="accessories" onclick="filterByGroup('accessories')" data-i18n="tab_accessories">اكسسوارات</button>
+                <button class="group-tab active" data-group="bags" onclick="filterByGroup('bags')" data-i18n="tab_bags">حقائب</button>
+            </div>
+            
+            <!-- Sub-Categories Filters (Only Bags Subcategories are active here) -->
+            <div class="filter-container">
+                <button class="filter-btn" data-filter="all" data-group="all" data-i18n="filter_all" style="display: none;">كل المعروضات</button>
+                
+                <!-- Bags Subcategories shown by default -->
+                <button class="filter-btn active" data-filter="bags_all" data-group="bags" data-i18n="filter_bags_all" style="display: none;">كل الحقائب</button>
+                <button class="filter-btn" data-filter="bags_standard" data-group="bags" data-i18n="filter_bags_standard">حقائب</button>
+                <button class="filter-btn" data-filter="bags_wallet" data-group="bags" data-i18n="filter_bags_wallet">محفظة</button>
+            </div>
+            
+            <!-- Nested Subcategories (Dynamic) -->
+            <div class="nested-filter-container" id="nested-filter-container" style="display: none; margin-top: 20px; gap: 10px; justify-content: center; flex-wrap: wrap; padding: 0 10px;">
+            </div>
+        </section>
+
+        <!-- Products Display Grid -->
+        <section class="products-section" id="products-section">
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be generated dynamically by JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Slide-out Shopping Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3 data-i18n="cart_title">سلة التسوق</h3>
+            <button class="close-cart-btn" id="close-cart-btn" aria-label="إغلاق السلة"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <!-- Cart Items List -->
+        <div class="cart-items-container" id="cart-items">
+            <!-- Items added to cart will appear here -->
+        </div>
+        
+        <!-- Cart Drawer Footer (Total and WhatsApp Checkout) -->
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span data-i18n="cart_total_label">الإجمالي:</span>
+                <span id="cart-total">0 جنيه</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">
+                <span data-i18n="cart_checkout">تأكيد الطلب</span>
+                <i class="fa-solid fa-circle-check"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer id="footer-section">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Linora | لِينُـورا</h3>
+                <p data-i18n="footer_about_desc">وجهتك الأولى للأناقة والجمال. نوفر لك أرقى تشكيلات الإكسسوارات النسائية والحقائب الفاخرة المنتقاة بعناية فائقة لتضفي لمسة ساحرة على إطلالتك اليومية وفي مناسباتك السعيدة.</p>
+            </div>
+            <div class="footer-links">
+                <h3 data-i18n="footer_links_title">روابط سريعة</h3>
+                <ul>
+                    <li><a href="index.html" data-i18n="footer_link_home">الرئيسية</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3 data-i18n="footer_contact_title">تواصل معنا</h3>
+                <ul class="footer-social-links">
+                    <li>
+                        <a href="https://wa.me/201000000000" target="_blank" class="social-btn wa-btn">
+                            <i class="fa-brands fa-whatsapp social-icon-svg" style="font-size: 20px;"></i>
+                            <span data-i18n="social_wa">واتساب</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">&copy; 2026 Linora | لِينُـورا للأكسسوارات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>

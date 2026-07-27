@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linora | لِينُـورا - إتمام الطلب</title>
+    <meta name="description" content="أدخلي بيانات الشحن لإتمام طلبك وتأكيد الشراء عبر الواتساب من Linora | لِينُـورا.">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-container {
+            max-width: 1200px;
+            margin: 120px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 968px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+                margin-top: 100px;
+                gap: 30px;
+            }
+        }
+
+        .checkout-section-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .checkout-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group label span {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .checkout-input {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            transition: var(--transition-smooth);
+            box-sizing: border-box;
+        }
+
+        .checkout-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        /* Order Summary Items Styling */
+        .checkout-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 350px;
+            overflow-y: auto;
+            margin-bottom: 25px;
+            padding-right: 5px;
+        }
+
+        /* Scrollbar styling for summary list */
+        .checkout-items-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .checkout-items-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .checkout-items-list::-webkit-scrollbar-thumb {
+            background-color: var(--border-color);
+            border-radius: 3px;
+        }
+
+        .summary-item-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-item-info {
+            flex-grow: 1;
+            text-align: right;
+        }
+
+        .summary-item-title {
+            font-size: 14px;
+            color: var(--text-main);
+            margin: 0 0 5px 0;
+            font-weight: 600;
+        }
+
+        .summary-item-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .summary-item-price {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        .summary-total-container {
+            background-color: var(--bg-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .summary-total-row.grand-total {
+            font-size: 18px;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 0;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .grand-total-val {
+            color: var(--primary-color);
+        }
+
+        .submit-order-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+            margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        .submit-order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        .submit-order-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <!-- Brand Logo -->
+            <a href="index.html" class="logo" id="store-logo" style="display: inline-block; height: 50px; text-decoration: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" style="height: 100%; width: auto;">
+                    <g transform="translate(250, 65)">
+                        <circle cx="-16" cy="0" r="26" fill="none" stroke="var(--primary-color)" stroke-width="4.5"/>
+                        <circle cx="16" cy="0" r="26" fill="none" stroke="var(--text-main)" stroke-width="4.5"/>
+                        <path d="M -2,-17 A 26 26 0 0 1 16,-26" fill="none" stroke="var(--primary-color)" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M 2,17 A 26 26 0 0 1 -16,26" fill="none" stroke="var(--primary-color)" stroke-width="4.5" stroke-linecap="round"/>
+                        <circle cx="0" cy="-35" r="4" fill="var(--primary-color)"/>
+                    </g>
+                    <text x="250" y="140" font-family="var(--font-heading)" font-size="36" font-weight="bold" fill="var(--text-main)" text-anchor="middle" letter-spacing="9">LINORA</text>
+                    <text x="250" y="165" font-family="var(--font-sans)" font-size="11" font-weight="bold" fill="var(--primary-color)" text-anchor="middle" letter-spacing="5">BAGS &amp; ACCESSORIES</text>
+                </svg>
+            </a>
+            
+            <!-- Category Shortcuts -->
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                <li class="nav-dropdown">
+                    <a href="accessories.html" class="dropdown-trigger"><span data-i18n="nav_accessories">اكسسوارات</span> ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="accessories.html?filter=rings" data-i18n="filter_rings">خواتم</a></li>
+                        <li><a href="accessories.html?filter=bracelets" data-i18n="filter_bracelets">أساور</a></li>
+                        <li><a href="accessories.html?filter=earrings" data-i18n="filter_earrings">حلقان</a></li>
+                        <li><a href="accessories.html?filter=necklaces" data-i18n="filter_necklaces">سلاسل</a></li>
+                        <li><a href="accessories.html?filter=sets" data-i18n="filter_sets">أطقم (باكج)</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="bags.html" class="dropdown-trigger"><span data-i18n="nav_bags">حقائب</span> ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="bags.html?filter=bags_standard" data-i18n="filter_bags_standard">حقائب</a></li>
+                        <li><a href="bags.html?filter=bags_wallet" data-i18n="filter_bags_wallet">محفظة</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Top Left: Contact & Cart -->
+            <div class="nav-left">
+                <button class="lang-toggle-btn" id="lang-toggle-btn" aria-label="تغيير اللغة">EN</button>
+                <a href="#footer-section" class="contact-link" data-i18n="nav_contact">تواصل معنا</a>
+                <button class="cart-icon-btn" id="cart-toggle-btn" aria-label="عرض سلة المشتريات" style="display: none;">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="checkout-container">
+        
+        <!-- Right Column: Shipping & Delivery Form -->
+        <section class="checkout-section-card">
+            <h2 class="checkout-title">
+                <i class="fa-solid fa-truck-ramp-box"></i>
+                <span>بيانات الشحن والتوصيل</span>
+            </h2>
+            <form id="checkout-form" onsubmit="handleCheckoutFormSubmit(event)">
+                <div class="form-group">
+                    <label for="cust-name">الاسم بالكامل *</label>
+                    <input type="text" id="cust-name" class="checkout-input" required placeholder="مثال: ياسمين أحمد">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cust-phone">رقم الهاتف الأساسي *</label>
+                    <input type="tel" id="cust-phone" class="checkout-input" required placeholder="مثال: 01000000000" pattern="[0-9]{11}">
+                </div>
+
+                <div class="form-group">
+                    <label for="cust-phone2">رقم هاتف ثانٍ <span>(اختياري)</span></label>
+                    <input type="tel" id="cust-phone2" class="checkout-input" placeholder="رقم هاتف إضافي لتسهيل التوصيل">
+                </div>
+
+                <div class="form-group">
+                    <label for="cust-address">العنوان بالتفصيل *</label>
+                    <input type="text" id="cust-address" class="checkout-input" required placeholder="المحافظة، المدينة، اسم الشارع، رقم العقار">
+                </div>
+
+                <button type="submit" class="submit-order-btn">
+                    <span>إرسال الطلب عبر الواتساب</span>
+                    <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- Left Column: Order Summary -->
+        <section class="checkout-section-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <h2 class="checkout-title">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span>ملخص الطلب</span>
+                </h2>
+                
+                <!-- Items list rendered dynamically -->
+                <div class="checkout-items-list" id="checkout-items-list">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Grand Totals Container -->
+            <div class="summary-total-container">
+                <div class="summary-total-row">
+                    <span>عدد القطع:</span>
+                    <span id="checkout-qty-count">0</span>
+                </div>
+                <div class="summary-total-row">
+                    <span>الشحن:</span>
+                    <span style="color: #25d366; font-weight: bold;">شحن مجاني بمناسبة الافتتاح</span>
+                </div>
+                <div class="summary-total-row grand-total">
+                    <span>الإجمالي الكلي:</span>
+                    <span class="grand-total-val" id="checkout-grand-total">0 جنيه</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer id="footer-section">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Linora | لِينُـورا</h3>
+                <p data-i18n="footer_about_desc">وجهتك الأولى للأناقة والجمال. نوفر لك أرقى تشكيلات الإكسسوارات النسائية والحقائب الفاخرة المنتقاة بعناية فائقة لتضفي لمسة ساحرة على إطلالتك اليومية وفي مناسباتك السعيدة.</p>
+            </div>
+            <div class="footer-links">
+                <h3 data-i18n="footer_links_title">روابط سريعة</h3>
+                <ul>
+                    <li><a href="index.html" data-i18n="footer_link_home">الرئيسية</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3 data-i18n="footer_contact_title">تواصل معنا</h3>
+                <ul class="footer-social-links">
+                    <li>
+                        <a href="https://wa.me/201000000000" target="_blank" class="social-btn wa-btn">
+                            <i class="fa-brands fa-whatsapp social-icon-svg" style="font-size: 20px;"></i>
+                            <span data-i18n="social_wa">واتساب</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">&copy; 2026 Linora | لِينُـورا للأكسسوارات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const checkoutCart = getCart();
+            if (checkoutCart.length === 0) {
+                // If cart is empty, redirect back to home
+                alert(currentLanguage === 'ar' ? 'سلة التسوق فارغة!' : 'Your cart is empty!');
+                window.location.href = "index.html";
+                return;
+            }
+
+            // Render Items Summary
+            const itemsContainer = document.getElementById("checkout-items-list");
+            const totalQtyEl = document.getElementById("checkout-qty-count");
+            const grandTotalEl = document.getElementById("checkout-grand-total");
+
+            let totalQty = 0;
+            let totalPrice = 0;
+
+            itemsContainer.innerHTML = "";
+            checkoutCart.forEach(item => {
+                totalQty += item.quantity;
+                totalPrice += item.price * item.quantity;
+
+                let displayTitle = item.title;
+                if (currentLanguage === "en") {
+                    if (item.title === "خاتم ملكي ذهبي مرصع بالكريستال") displayTitle = "Royal Golden Crystal Ring";
+                    else if (item.title === "اسوارة كارتييه ذهبية أنيقة" || item.title === "غويشة كارتييه ذهبية أنيقة") displayTitle = "Elegant Cartier Gold Bracelet";
+                    else if (item.title === "حلق لؤلؤي أنيق بلمسة ورقية") displayTitle = "Elegant Pearl Earrings";
+                    else if (item.title === "سلسلة ناعمة مطلية بالذهب مع دلاية قلب زمردي") displayTitle = "Gold Plated Necklace with Emerald Heart";
+                    else if (item.title === "طقم كلاسيك فاخر (سلسلة + حلق + خاتم)") displayTitle = "Luxury Classic Set";
+                    else if (item.title === "حقيبة كتف نسائية من الجلد الفاخر البيج") displayTitle = "Beige Luxury Leather Shoulder Bag";
+                    else if (item.title === "محفظة جلدية أنيقة للنقود والبطاقات") displayTitle = "Elegant Leather Wallet";
+                }
+
+                const itemRow = document.createElement("div");
+                itemRow.className = "summary-item-row";
+                itemRow.innerHTML = `
+                    <img src="${item.image}" alt="${displayTitle}" class="summary-item-img" onerror="this.src='https://placehold.co/100x100?text=منتج'">
+                    <div class="summary-item-info">
+                        <h4 class="summary-item-title">${displayTitle}</h4>
+                        <div class="summary-item-meta">${item.price} ${getTranslation("cart_currency")} × ${item.quantity}</div>
+                    </div>
+                    <div class="summary-item-price">${item.price * item.quantity} ${getTranslation("cart_currency")}</div>
+                `;
+                itemsContainer.appendChild(itemRow);
+            });
+
+            totalQtyEl.textContent = totalQty;
+            grandTotalEl.textContent = `${totalPrice} ${getTranslation("cart_currency")}`;
+        });
+
+        function handleCheckoutFormSubmit(event) {
+            event.preventDefault();
+            const checkoutCart = getCart();
+            if (checkoutCart.length === 0) return;
+
+            const name = document.getElementById("cust-name").value.trim();
+            const phone = document.getElementById("cust-phone").value.trim();
+            const phone2 = document.getElementById("cust-phone2").value.trim();
+            const address = document.getElementById("cust-address").value.trim();
+
+            if (!name || !phone || !address) {
+                alert(currentLanguage === 'ar' ? 'الرجاء إدخال الحقول المطلوبة' : 'Please fill required fields');
+                return;
+            }
+
+            // 1. Save order to Local Database (LocalStorage)
+            const ordersList = getOrders();
+            let totalPrice = checkoutCart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            const newOrder = {
+                id: Date.now(),
+                date: new Date().toLocaleDateString(currentLanguage === "ar" ? "ar-EG" : "en-US", { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                customerName: name,
+                customerPhone: phone + (phone2 ? ` / ${phone2}` : ''),
+                customerAddress: address,
+                items: checkoutCart.map(item => {
+                    let displayTitle = item.title;
+                    if (currentLanguage === "en") {
+                        if (item.title === "خاتم ملكي ذهبي مرصع بالكريستال") displayTitle = "Royal Golden Crystal Ring";
+                        else if (item.title === "اسوارة كارتييه ذهبية أنيقة" || item.title === "غويشة كارتييه ذهبية أنيقة") displayTitle = "Elegant Cartier Gold Bracelet";
+                        else if (item.title === "حلق لؤلؤي أنيق بلمسة ورقية") displayTitle = "Elegant Pearl Earrings";
+                        else if (item.title === "سلسلة ناعمة مطلية بالذهب مع دلاية قلب زمردي") displayTitle = "Gold Plated Necklace with Emerald Heart";
+                        else if (item.title === "طقم كلاسيك فاخر (سلسلة + حلق + خاتم)") displayTitle = "Luxury Classic Set";
+                        else if (item.title === "حقيبة كتف نسائية من الجلد الفاخر البيج") displayTitle = "Beige Luxury Leather Shoulder Bag";
+                        else if (item.title === "محفظة جلدية أنيقة للنقود والبطاقات") displayTitle = "Elegant Leather Wallet";
+                    }
+                    return { title: displayTitle, quantity: item.quantity, price: item.price };
+                }),
+                total: totalPrice,
+                status: currentLanguage === "ar" ? "قيد الانتظار" : "Pending"
+            };
+            
+            ordersList.unshift(newOrder);
+            saveOrders(ordersList);
+            
+            // 2. Format WhatsApp checkout message text
+            let orderText = getTranslation("order_wa_title");
+            orderText += getTranslation("order_wa_cust");
+            orderText += `${getTranslation("order_wa_name")}${name}\n`;
+            orderText += `${getTranslation("order_wa_phone")}${phone}\n`;
+            if (phone2) {
+                orderText += `${currentLanguage === 'ar' ? 'الهاتف الإضافي: ' : 'Secondary Phone: '}${phone2}\n`;
+            }
+            orderText += `${getTranslation("order_wa_address")}${address}\n\n`;
+            orderText += `------------------------------\n`;
+            orderText += getTranslation("order_wa_details");
+            
+            checkoutCart.forEach((item, index) => {
+                let displayTitle = item.title;
+                if (currentLanguage === "en") {
+                    if (item.title === "خاتم ملكي ذهبي مرصع بالكريستال") displayTitle = "Royal Golden Crystal Ring";
+                    else if (item.title === "اسوارة كارتييه ذهبية أنيقة" || item.title === "غويشة كارتييه ذهبية أنيقة") displayTitle = "Elegant Cartier Gold Bracelet";
+                    else if (item.title === "حلق لؤلؤي أنيق بلمسة ورقية") displayTitle = "Elegant Pearl Earrings";
+                    else if (item.title === "سلسلة ناعمة مطلية بالذهب مع دلاية قلب زمردي") displayTitle = "Gold Plated Necklace with Emerald Heart";
+                    else if (item.title === "طقم كلاسيك فاخر (سلسلة + حلق + خاتم)") displayTitle = "Luxury Classic Set";
+                    else if (item.title === "حقيبة كتف نسائية من الجلد الفاخر البيج") displayTitle = "Beige Luxury Leather Shoulder Bag";
+                    else if (item.title === "محفظة جلدية أنيقة للنقود والبطاقات") displayTitle = "Elegant Leather Wallet";
+                }
+                orderText += `*${index + 1}. ${displayTitle}*\n`;
+                orderText += `   ${getTranslation("order_wa_qty")} ${item.quantity} × ${getTranslation("order_wa_price")} ${item.price} ${getTranslation("cart_currency")}\n`;
+                orderText += `   ${currentLanguage === 'ar' ? 'المجموع' : 'Subtotal'}: ${item.price * item.quantity} ${getTranslation("cart_currency")}\n\n`;
+            });
+            
+            orderText += `------------------------------\n`;
+            orderText += `${getTranslation("order_wa_total")}${totalPrice} ${getTranslation("cart_currency")}\n\n`;
+            orderText += getTranslation("order_wa_thanks");
+            
+            // 3. Decrement stock
+            const productsList = getProducts();
+            checkoutCart.forEach(cartItem => {
+                const prod = productsList.find(p => p.id === cartItem.id);
+                if (prod) {
+                    const currentStock = prod.stock !== undefined ? prod.stock : 10;
+                    prod.stock = Math.max(0, currentStock - cartItem.quantity);
+                }
+            });
+            saveProducts(productsList);
+            
+            // 4. Empty Cart
+            saveCart([]);
+            
+            // 5. Open WhatsApp
+            const encodedText = encodeURIComponent(orderText);
+            const whatsappNum = getWhatsappNumber();
+            window.open(`https://wa.me/${whatsappNum}?text=${encodedText}`, "_blank");
+            
+            // 6. Redirect back to homepage
+            alert(currentLanguage === 'ar' ? 'تم تسجيل طلبك بنجاح! سيتم توجيهك الآن للواتساب للتأكيد.' : 'Order placed successfully! Redirecting to WhatsApp.');
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
