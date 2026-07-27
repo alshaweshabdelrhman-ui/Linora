@@ -650,6 +650,9 @@
           if (productForm) {
             productForm.addEventListener("submit", () => {
               setTimeout(() => {
+                if (typeof saveProducts === 'function') {
+                  saveProducts(JSON.parse(localStorage.getItem('products')) || []);
+                }
                 this.loadData();
                 this.showToast('تم إضافة المنتج الجديد بنجاح');
               }, 100);
