@@ -749,6 +749,7 @@
 
 </html>
 <!-- Scripts -->
+<!-- Scripts -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script src="app.js"></script>
@@ -763,14 +764,11 @@
       products: [],
       init() {
         this.loadData();
-
-        // الاستماع اللحظي لسحابة Firebase وتحديث البيانات فوراً
         if (typeof db !== 'undefined') {
           db.ref("orders").on("value", () => { this.loadData(); });
           db.ref("products").on("value", () => { this.loadData(); });
         }
 
-        // Hook into global methods to refresh Alpine stats
         const originalDeleteOrder = window.deleteOrder;
         window.deleteOrder = (id) => {
           if (originalDeleteOrder) originalDeleteOrder(id);
@@ -791,7 +789,6 @@
           this.loadData();
         };
 
-        // Listen to form submissions
         const productForm = document.getElementById("admin-product-form");
         if (productForm) {
           productForm.addEventListener("submit", () => {
@@ -844,7 +841,6 @@
         recentOrders.forEach(order => {
           const row = document.createElement("tr");
           row.className = "hover:bg-surface-container-low/20 transition-colors group";
-
           const itemsText = order.items.map(item => `${item.title} (${item.quantity}×)`).join(", ");
           const statusClass = (order.status === 'مكتمل' || order.status === 'Confirmed' || order.status === 'Completed')
             ? 'bg-green-50 text-green-700 border border-green-100'
