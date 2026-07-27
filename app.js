@@ -174,8 +174,15 @@ if (!localStorage.getItem("whatsapp_number")) {
 // دوال جلب وحفظ البيانات (محدثة لتعمل مع السحابة مباشرة)
 // ==========================================================================
 function getProducts() {
-    if (cloudProducts) return cloudProducts;
-    return localStorage.getItem("products") ? JSON.parse(localStorage.getItem("products")) : DEFAULT_PRODUCTS;
+    const local = localStorage.getItem("products");
+    if (local) {
+        try {
+            const parsed = JSON.parse(local);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        } catch (e) { }
+    }
+    if (cloudProducts && Array.isArray(cloudProducts) && cloudProducts.length > 0) return cloudProducts;
+    return typeof DEFAULT_PRODUCTS !== 'undefined' ? DEFAULT_PRODUCTS : [];
 }
 
 function saveProducts(productsList) {
